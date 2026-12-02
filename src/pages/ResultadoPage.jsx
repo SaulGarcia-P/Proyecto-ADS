@@ -13,13 +13,14 @@ import {
 import ErrorBanner from '../components/ErrorBanner';
 import ReproductorEmbed from '../components/ReproductorEmbed';
 import SimilarPlaylistPanel from '../components/SimilarPlaylistPanel';
+import { flexionarMood } from '../utils/genderHelper';
 
 /**
- * ResultadoPage (Sección 14.5, HU-02, HU-04, HU-05, RF-02, RF-03, RF-04, RN103, RFX-01).
- * Evoluciona la vista central de la imagen adjunta con acciones completas y atribución legal.
+ * Vista de resultado principal: muestra la canción recomendada, atribución y acciones.
  */
 export default function ResultadoPage({
   cancion,
+  genero,
   similarPreview,
   isPersonalized,
   currentTrackId,
@@ -87,10 +88,10 @@ export default function ResultadoPage({
             <div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
                 <span className="pill-tag">
-                  Recomendación principal · RN103
+                  Recomendación principal
                 </span>
                 <span className="pill-tag">
-                  Fuente: {cancion.provOrig || 'Spotify'} · RFX-01
+                  Fuente: {cancion.provOrig || 'Spotify'}
                 </span>
               </div>
 
@@ -112,7 +113,7 @@ export default function ResultadoPage({
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
                   {cancion.etiquetasSemilla.map((tag) => (
                     <span key={`${tag.categoria}-${tag.valor}`} className="pill-tag" style={{ fontSize: '0.72rem' }}>
-                      {tag.categoria}: {tag.valor}
+                      {tag.categoria}: {tag.categoria === 'mood' ? flexionarMood(tag.valor, genero) : tag.valor}
                     </span>
                   ))}
                 </div>

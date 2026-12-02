@@ -75,7 +75,7 @@ export default function TrackListRow({
           {cancion.album || 'Sencillo'}
         </div>
         <div style={{ fontSize: '0.73rem', color: 'var(--text-subtle)' }}>
-          Fuente: {cancion.provOrig || 'Spotify'} (RFX-01)
+          Fuente: {cancion.provOrig || 'Spotify'}
         </div>
       </div>
 

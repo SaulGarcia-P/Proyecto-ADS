@@ -530,6 +530,119 @@
   gap: 14px;
 }
 
+/* Login Page */
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 82% 10%, rgba(147, 51, 234, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 18% 85%, rgba(109, 40, 217, 0.22) 0%, transparent 45%),
+    var(--bg-cosmos);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  overflow: hidden;
+}
+
+.login-hero-pane {
+  position: relative;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(155deg, rgba(46, 21, 96, 0.72) 0%, rgba(13, 8, 28, 0.9) 100%);
+  border-right: 1px solid rgba(168, 85, 247, 0.18);
+  overflow: hidden;
+}
+
+.login-headphones-badge {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.38), rgba(236, 72, 153, 0.24));
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  box-shadow: var(--shadow-neon);
+}
+
+.login-form-pane {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  margin-bottom: 20px;
+}
+
+.login-tab {
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+
+.login-tab.is-active {
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(147, 51, 234, 0.4);
+}
+
+.field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.input-with-icon {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.input-field {
+  width: 100%;
+  padding: 11px 14px 11px 38px;
+  border-radius: 12px;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: rgba(10, 6, 22, 0.78);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--accent-soft);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+}
+
 /* Quiz Styles */
 .quiz-container {
   max-width: 860px;
@@ -649,6 +762,20 @@
 }
 
 @media (max-width: 860px) {
+  .login-card {
+    grid-template-columns: 1fr;
+  }
+
+  .login-hero-pane {
+    border-right: none;
+    border-bottom: 1px solid rgba(168, 85, 247, 0.18);
+    padding: 24px 20px;
+  }
+
+  .login-form-pane {
+    padding: 24px 20px;
+  }
+
   .app-shell {
     grid-template-columns: 1fr;
     padding-bottom: 118px;

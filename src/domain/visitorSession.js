@@ -5,6 +5,7 @@
 
 const VISITOR_ID_KEY = 'findmus_visitante_id';
 const VISITOR_NAME_KEY = 'findmus_visitante_nombre';
+const VISITOR_GENDER_KEY = 'findmus_visitante_genero';
 const FAVORITES_KEY = 'findmus_favoritos_locales';
 const HISTORY_FALLBACK_KEY = 'findmus_historial_local';
 
@@ -40,6 +41,15 @@ export function guardarNombreVisitante(nombre) {
   }
   localStorage.setItem(VISITOR_NAME_KEY, limpio.slice(0, 28));
   return limpio.slice(0, 28);
+}
+
+export function obtenerPreferenciaGenero() {
+  return localStorage.getItem(VISITOR_GENDER_KEY) || 'auto';
+}
+
+export function guardarPreferenciaGenero(pref = 'auto') {
+  localStorage.setItem(VISITOR_GENDER_KEY, pref);
+  return pref;
 }
 
 export function cargarFavoritosLocales() {

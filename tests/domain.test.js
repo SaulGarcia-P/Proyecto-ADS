@@ -11,6 +11,11 @@ import {
   obtenerMuestraInicial,
   recomendarCancionLocal,
 } from '../src/services/mockCatalog.js';
+import {
+  flexionarMood,
+  inferirGeneroPorNombre,
+  textoPorGenero,
+} from '../src/utils/genderHelper.js';
 
 test('RF-01: El cuestionario contiene las 5 preguntas oficiales con letras válidas', () => {
   assert.equal(QUIZ_PREGUNTAS.length, 5);
@@ -67,4 +72,19 @@ test('RN108: GestorErrores genera mensaje y soporte ante timeouts e insuficienci
 
   const msgInsuf = crearMensajeFalloAPI({ code: 'INSUFFICIENT_TRACKS' });
   assert.match(msgInsuf, /menos de 5 canciones/i);
+});
+
+test('Inferencia automática de género gramatical y flexión de mood en español', () => {
+  assert.equal(inferirGeneroPorNombre('Minerva'), 'F');
+  assert.equal(inferirGeneroPorNombre('Iokebed'), 'F');
+  assert.equal(inferirGeneroPorNombre('Saul'), 'M');
+  assert.equal(inferirGeneroPorNombre('Saúl García'), 'M');
+  assert.equal(inferirGeneroPorNombre('José Antonio'), 'M');
+
+  assert.equal(flexionarMood('Tranquila', 'M'), 'Tranquilo');
+  assert.equal(flexionarMood('Tranquila', 'F'), 'Tranquila');
+  assert.equal(flexionarMood('Melancólica', 'M'), 'Melancólico');
+  assert.equal(flexionarMood('Festiva', 'M'), 'Festivo');
+  assert.equal(flexionarMood('Rebelde', 'M'), 'Rebelde');
+  assert.equal(textoPorGenero('M', 'Bienvenida', 'Bienvenido'), 'Bienvenido');
 });

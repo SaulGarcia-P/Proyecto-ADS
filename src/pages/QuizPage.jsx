@@ -128,7 +128,7 @@ export default function QuizPage({
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <span className="pill-tag">
             <Shield size={13} color="#34d399" />
-            <span>Efímero · RN106</span>
+            <span>Sesión privada</span>
           </span>
           <span className="pill-tag">
             {totalRespondidas} / {totalPreguntas} respondidas

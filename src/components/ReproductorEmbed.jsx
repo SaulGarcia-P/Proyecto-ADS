@@ -41,7 +41,7 @@ export default function ReproductorEmbed({
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <Radio size={16} color="#c084fc" />
           <strong style={{ fontSize: '0.86rem' }}>
-            Reproductor embebido ({cancion.provOrig || 'Spotify'} · RN105)
+            Reproductor embebido ({cancion.provOrig || 'Spotify'})
           </strong>
         </div>
 
@@ -104,7 +104,7 @@ export default function ReproductorEmbed({
 
           <span className="pill-tag">
             <Headphones size={12} />
-            <span>Preview RN105</span>
+            <span>Vista previa</span>
           </span>
         </div>
       )}

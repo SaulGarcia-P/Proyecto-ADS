@@ -40,7 +40,7 @@ export default function PlaylistPage({
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
             <span className="pill-tag">
               <Sparkles size={13} color="#c084fc" />
-              <span>{esHistorica ? 'Playlist Histórica (RF-05)' : 'Playlist Derivada (RF-03 · RN107)'}</span>
+              <span>{esHistorica ? 'Playlist Histórica' : 'Playlist Similar'}</span>
             </span>
             {canciones.length > 0 && (
               <span className="pill-tag">
@@ -52,12 +52,12 @@ export default function PlaylistPage({
           <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800 }}>
             {esHistorica
               ? 'Tus recomendaciones acumuladas'
-              : `Inspirada en: ${playlist?.semillaTitulo || 'tu canción semilla'}`}
+              : `Inspirada en: ${playlist?.semillaTitulo || 'tu canción principal'}`}
           </h2>
           <p style={{ margin: '6px 0 0', fontSize: '0.86rem', color: 'var(--text-muted)' }}>
             {esHistorica
-              ? 'Colección generada a partir del historial anónimo de descubrimientos.'
-              : 'Lista expandida tomando tu canción principal recomendada como semilla (mínimo 5 pistas por RN104).'}
+              ? 'Colección generada a partir de tus descubrimientos anteriores.'
+              : 'Lista expandida con temas afines basados en tu canción recomendada.'}
           </p>
         </div>
 

@@ -1,23 +1,42 @@
-import React, { useState } from 'react';
-import { ShieldCheck, Sliders, X } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ShieldCheck, Sliders, Sparkles, X } from 'lucide-react';
+import {
+  flexionarMood,
+  inferirGeneroPorNombre,
+  textoPorGenero,
+} from '../utils/genderHelper';
 
 export default function ConfigModal({
   open,
   onClose,
   visitorName,
-  onChangeVisitorName,
+  generoPreferido,
+  onSaveProfile,
   apiMode,
   onChangeApiMode,
   qaSimulation,
   onChangeQaSimulation,
 }) {
   const [nameInput, setNameInput] = useState(visitorName);
+  const [genderInput, setGenderInput] = useState(generoPreferido || 'auto');
+
+  useEffect(() => {
+    if (open) {
+      setNameInput(visitorName);
+      setGenderInput(generoPreferido || 'auto');
+    }
+  }, [open, visitorName, generoPreferido]);
+
+  const generoPreview = useMemo(
+    () => inferirGeneroPorNombre(nameInput || visitorName, genderInput),
+    [nameInput, visitorName, genderInput]
+  );
 
   if (!open) return null;
 
-  const handleSaveName = (e) => {
+  const handleSave = (e) => {
     e.preventDefault();
-    onChangeVisitorName(nameInput);
+    onSaveProfile({ nombre: nameInput, generoPreferido: genderInput });
   };
 
   return (
@@ -47,10 +66,10 @@ export default function ConfigModal({
           </button>
         </div>
 
-        <form onSubmit={handleSaveName} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div>
             <label htmlFor="visitor-name-input" style={{ display: 'block', fontSize: '0.84rem', color: 'var(--text-secondary)', marginBottom: 6 }}>
-              Nombre de bienvenida (solo local, sin cuenta · RN101)
+              Tu nombre de bienvenida
             </label>
             <div style={{ display: 'flex', gap: 8 }}>
               <input
@@ -58,7 +77,7 @@ export default function ConfigModal({
                 type="text"
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
-                placeholder="Ej. Minerva"
+                placeholder="Ej. Saúl o Minerva"
                 maxLength={28}
                 style={{
                   flex: 1,
@@ -73,17 +92,47 @@ export default function ConfigModal({
                 Guardar
               </button>
             </div>
+
+            <div className="pill-tag" style={{ marginTop: 8 }}>
+              <Sparkles size={12} color="#c084fc" />
+              <span>
+                Tratamiento: {generoPreview === 'M' ? 'Masculino' : 'Femenino'} · &ldquo;Hoy te sientes... {flexionarMood('Tranquila', generoPreview)}&rdquo; ({textoPorGenero(generoPreview, 'Bienvenida', 'Bienvenido')})
+              </span>
+            </div>
           </div>
 
           <div>
             <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginBottom: 8 }}>
-              Modo de comunicación con API REST (Sección 15.5)
+              Adaptación de género gramatical
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+              {[
+                { id: 'auto', label: 'Automático' },
+                { id: 'M', label: 'Masculino' },
+                { id: 'F', label: 'Femenino' },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setGenderInput(opt.id)}
+                  className={genderInput === opt.id ? 'btn-primary' : 'btn-secondary'}
+                  style={{ padding: '8px 10px', fontSize: '0.78rem' }}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginBottom: 8 }}>
+              Fuente de recomendaciones
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
               {[
                 { id: 'auto', label: 'Auto (Respaldo)' },
-                { id: 'demo', label: 'Demo Local' },
-                { id: 'live', label: 'Backend Estricto' },
+                { id: 'demo', label: 'Catálogo Local' },
+                { id: 'live', label: 'Servidor API' },
               ].map((opt) => (
                 <button
                   key={opt.id}
@@ -110,7 +159,7 @@ export default function ConfigModal({
             }}
           >
             <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
-              Simulación de Pruebas de Reglas de Negocio (QA)
+              Pruebas de resiliencia del sistema
             </div>
 
             <label style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.83rem', cursor: 'pointer' }}>
@@ -121,7 +170,7 @@ export default function ConfigModal({
                   onChangeQaSimulation({ simulateApiError: e.target.checked })
                 }
               />
-              <span>Simular fallo / timeout de API externa (RN108)</span>
+              <span>Simular fallo o tiempo de espera del servicio musical</span>
             </label>
 
             <label style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.83rem', cursor: 'pointer' }}>
@@ -132,7 +181,7 @@ export default function ConfigModal({
                   onChangeQaSimulation({ simulateUnderFive: e.target.checked })
                 }
               />
-              <span>Simular playlist con menos de 5 canciones (RN104)</span>
+              <span>Simular playlist con menos de 5 canciones afines</span>
             </label>
           </div>
 
@@ -148,7 +197,7 @@ export default function ConfigModal({
           >
             <ShieldCheck size={16} color="#34d399" style={{ flexShrink: 0 }} />
             <span>
-              Privacidad (RN106): Tus respuestas del quiz viven únicamente en la sesión actual del navegador y nunca se guardan en base de datos.
+              Privacidad: Tus respuestas del quiz viven únicamente en la sesión actual del navegador y nunca se guardan en base de datos.
             </span>
           </div>
         </form>

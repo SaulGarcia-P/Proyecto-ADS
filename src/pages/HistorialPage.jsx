@@ -48,7 +48,7 @@ export default function HistorialPage({
         <div>
           <span className="pill-tag" style={{ marginBottom: 8 }}>
             <History size={13} color="#c084fc" />
-            <span>RF-05 · Solo metadatos (RN106)</span>
+            <span>Historial musical</span>
           </span>
           <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800 }}>
             Historial de recomendaciones

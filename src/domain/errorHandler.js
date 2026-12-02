@@ -21,4 +21,4 @@ export function crearMensajeFalloAPI(error) {
 }
 
 export const MENSAJE_MENOS_DE_CINCO =
-  'No fue posible generar la playlist porque se encontraron menos de 5 canciones afines a la semilla (RN104). Te sugerimos reiniciar el quiz para descubrir otra canción.';
+  'No fue posible generar la playlist porque se encontraron menos de 5 canciones afines a la canción seleccionada. Te sugerimos reiniciar el quiz para descubrir otra canción.';

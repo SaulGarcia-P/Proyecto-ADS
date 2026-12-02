@@ -6,17 +6,29 @@ import {
   cargarFavoritosLocales,
   guardarFavoritosLocales,
   guardarNombreVisitante,
+  guardarPreferenciaGenero,
   obtenerNombreVisitante,
+  obtenerPreferenciaGenero,
 } from './domain/visitorSession';
 import { apiClient } from './services/ApiClient';
+import {
+  cerrarSesionLocal,
+  guardarSesionActiva,
+  iniciarSesionDemoPorNombre,
+  iniciarSesionLocal,
+  obtenerSesionActiva,
+  registrarUsuarioLocal,
+} from './services/authService';
 import { obtenerMuestraInicial } from './services/mockCatalog';
 import { ambientPreview } from './utils/audioPreview';
+import { inferirGeneroPorNombre } from './utils/genderHelper';
 
 import Sidebar from './components/Sidebar';
 import HeroHeader from './components/HeroHeader';
 import PlayerBar from './components/PlayerBar';
 import ConfigModal from './components/ConfigModal';
 
+import LoginPage from './pages/LoginPage';
 import QuizPage from './pages/QuizPage';
 import ResultadoPage from './pages/ResultadoPage';
 import PlaylistPage from './pages/PlaylistPage';
@@ -24,16 +36,31 @@ import HistorialPage from './pages/HistorialPage';
 import FavoritosPage from './pages/FavoritosPage';
 
 /**
- * App — Componente raíz de presentación FindMus (Sección 14.5).
- * Enruta entre Inicio/Resultado, Quiz, Playlist, Historial y Favoritos.
+ * App — Componente raíz de presentación FindMus.
+ * Coordina autenticación/modo invitado, género gramatical automático, quiz, recomendaciones y reproductor.
  */
 export default function App() {
   const muestraInicial = useMemo(() => obtenerMuestraInicial(), []);
 
+  const [activeUser, setActiveUser] = useState(() => obtenerSesionActiva());
+  const [showLogin, setShowLogin] = useState(() => !obtenerSesionActiva());
   const [route, setRoute] = useState('inicio');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const [visitorName, setVisitorName] = useState(() => obtenerNombreVisitante());
+  const [visitorName, setVisitorName] = useState(() => {
+    const user = obtenerSesionActiva();
+    return user?.nombre || obtenerNombreVisitante();
+  });
+  const [generoPreferido, setGeneroPreferido] = useState(() => {
+    const user = obtenerSesionActiva();
+    return user?.generoPreferido || obtenerPreferenciaGenero();
+  });
+
+  const genero = useMemo(
+    () => inferirGeneroPorNombre(visitorName, generoPreferido),
+    [visitorName, generoPreferido]
+  );
+
   const [configOpen, setConfigOpen] = useState(false);
   const [apiMode, setApiMode] = useState(() => apiClient.mode);
   const [qaSimulation, setQaSimulation] = useState({
@@ -41,13 +68,13 @@ export default function App() {
     simulateUnderFive: false,
   });
 
-  // Cuestionario efímero (RN106)
+  // Cuestionario efímero
   const [preguntas, setPreguntas] = useState(QUIZ_PREGUNTAS);
   const [respuestas, setRespuestas] = useState({});
   const [quizLoading, setQuizLoading] = useState(false);
   const [quizError, setQuizError] = useState(null);
 
-  // Recomendación actual (RF-02, RN103)
+  // Recomendación actual
   const [resultado, setResultado] = useState({
     cancion: muestraInicial.cancion,
     similarPreview: muestraInicial.playlistPreview,
@@ -55,7 +82,7 @@ export default function App() {
     isPersonalized: false,
   });
 
-  // Playlist expandida o histórica (RF-03, RF-05)
+  // Playlist expandida o histórica
   const [playlistActiva, setPlaylistActiva] = useState(null);
   const [playlistLoading, setPlaylistLoading] = useState(false);
   const [playlistError, setPlaylistError] = useState(null);
@@ -66,10 +93,10 @@ export default function App() {
   const [historialError, setHistorialError] = useState(null);
   const [favoritos, setFavoritos] = useState(() => cargarFavoritosLocales());
 
-  // Reproductor continuo (HU-04, RN105)
+  // Reproductor continuo
   const [currentTrack, setCurrentTrack] = useState(muestraInicial.cancion);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [progresoSeg, setProgresoSeg] = useState(84); // 1:24 como referencia inicial
+  const [progresoSeg, setProgresoSeg] = useState(84);
   const [volume, setVolume] = useState(0.5);
   const [shuffle, setShuffle] = useState(false);
   const [repeat, setRepeat] = useState(false);
@@ -109,7 +136,7 @@ export default function App() {
         }
       })
       .catch(() => {
-        // Conserva QUIZ_PREGUNTAS locales como respaldo
+        // Conserva preguntas locales de respaldo
       });
 
     cargarHistorial();
@@ -148,6 +175,64 @@ export default function App() {
     if (destino === 'historial') {
       cargarHistorial();
     }
+  };
+
+  const aplicarPerfilAutenticado = (usuario) => {
+    if (!usuario) return;
+    setActiveUser(usuario);
+    setVisitorName(guardarNombreVisitante(usuario.nombre));
+    setGeneroPreferido(guardarPreferenciaGenero(usuario.generoPreferido || 'auto'));
+    setShowLogin(false);
+    enrutar('inicio');
+  };
+
+  const handleLogin = async ({ email, password }) => {
+    const usuario = await iniciarSesionLocal({ email, password });
+    aplicarPerfilAutenticado(usuario);
+  };
+
+  const handleRegister = async ({ nombre, email, password, generoPreferido: pref }) => {
+    const usuario = await registrarUsuarioLocal({
+      nombre,
+      email,
+      password,
+      generoPreferido: pref,
+    });
+    aplicarPerfilAutenticado(usuario);
+  };
+
+  const handleDemoLogin = (nombreDemo) => {
+    const usuario = iniciarSesionDemoPorNombre(nombreDemo);
+    aplicarPerfilAutenticado(usuario);
+  };
+
+  const handleContinueGuest = () => {
+    setShowLogin(false);
+    enrutar('inicio');
+  };
+
+  const handleLogout = () => {
+    cerrarSesionLocal();
+    setActiveUser(null);
+    setIsPlaying(false);
+    setShowLogin(true);
+  };
+
+  const handleSaveProfile = ({ nombre, generoPreferido: pref }) => {
+    const limpio = guardarNombreVisitante(nombre);
+    const prefGuardada = guardarPreferenciaGenero(pref);
+    setVisitorName(limpio);
+    setGeneroPreferido(prefGuardada);
+
+    if (activeUser) {
+      const actualizado = guardarSesionActiva({
+        ...activeUser,
+        nombre: limpio,
+        generoPreferido: prefGuardada,
+      });
+      setActiveUser(actualizado);
+    }
+    setConfigOpen(false);
   };
 
   const reiniciarQuiz = () => {
@@ -287,13 +372,27 @@ export default function App() {
     });
   };
 
+  if (showLogin) {
+    return (
+      <LoginPage
+        onLogin={handleLogin}
+        onRegister={handleRegister}
+        onDemoLogin={handleDemoLogin}
+        onContinueGuest={handleContinueGuest}
+      />
+    );
+  }
+
   return (
     <div className="app-shell">
       <Sidebar
         activeRoute={route}
+        activeUser={activeUser}
         onNavigate={enrutar}
         onStartQuiz={reiniciarQuiz}
         onOpenConfig={() => setConfigOpen(true)}
+        onOpenLogin={() => setShowLogin(true)}
+        onLogout={handleLogout}
         favoritesCount={favoritos.length}
         historyCount={historial.length}
         hasPlaylist={Boolean(playlistActiva)}
@@ -326,16 +425,21 @@ export default function App() {
         <main className="main-stage">
           <HeroHeader
             visitorName={visitorName}
+            genero={genero}
+            activeUser={activeUser}
             moodLabel={resultado.moodLabel}
             apiSource={apiClient.lastServedSource}
             isPersonalized={resultado.isPersonalized}
             onStartQuiz={reiniciarQuiz}
             onOpenConfig={() => setConfigOpen(true)}
+            onOpenLogin={() => setShowLogin(true)}
+            onLogout={handleLogout}
           />
 
           {route === 'inicio' && (
             <ResultadoPage
               cancion={resultado.cancion}
+              genero={genero}
               similarPreview={resultado.similarPreview}
               isPersonalized={resultado.isPersonalized}
               currentTrackId={currentTrack?.trackId}
@@ -446,10 +550,8 @@ export default function App() {
         open={configOpen}
         onClose={() => setConfigOpen(false)}
         visitorName={visitorName}
-        onChangeVisitorName={(nombre) => {
-          setVisitorName(guardarNombreVisitante(nombre));
-          setConfigOpen(false);
-        }}
+        generoPreferido={generoPreferido}
+        onSaveProfile={handleSaveProfile}
         apiMode={apiMode}
         onChangeApiMode={handleChangeApiMode}
         qaSimulation={qaSimulation}

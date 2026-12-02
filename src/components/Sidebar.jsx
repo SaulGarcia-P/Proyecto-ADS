@@ -6,6 +6,8 @@ import {
   History,
   Home,
   ListMusic,
+  LogIn,
+  LogOut,
   Settings,
   ArrowRight,
   X,
@@ -13,9 +15,12 @@ import {
 
 export default function Sidebar({
   activeRoute,
+  activeUser,
   onNavigate,
   onStartQuiz,
   onOpenConfig,
+  onOpenLogin,
+  onLogout,
   favoritesCount,
   historyCount,
   hasPlaylist,
@@ -107,19 +112,51 @@ export default function Sidebar({
           </button>
         </div>
 
-        <button
-          type="button"
-          className="sidebar-link"
-          onClick={() => {
-            onOpenConfig();
-            onCloseMobile?.();
-          }}
-        >
-          <span className="sidebar-link-main">
-            <Settings size={18} />
-            <span>Configuración</span>
-          </span>
-        </button>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <button
+            type="button"
+            className="sidebar-link"
+            onClick={() => {
+              onOpenConfig();
+              onCloseMobile?.();
+            }}
+          >
+            <span className="sidebar-link-main">
+              <Settings size={18} />
+              <span>Configuración</span>
+            </span>
+          </button>
+
+          {activeUser ? (
+            <button
+              type="button"
+              className="sidebar-link"
+              onClick={() => {
+                onLogout();
+                onCloseMobile?.();
+              }}
+            >
+              <span className="sidebar-link-main">
+                <LogOut size={18} />
+                <span>Cerrar sesión</span>
+              </span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="sidebar-link"
+              onClick={() => {
+                onOpenLogin();
+                onCloseMobile?.();
+              }}
+            >
+              <span className="sidebar-link-main">
+                <LogIn size={18} />
+                <span>Iniciar sesión</span>
+              </span>
+            </button>
+          )}
+        </div>
       </div>
     </aside>
   );

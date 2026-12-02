@@ -36,7 +36,7 @@ class ApiClient {
 
   async _fetchWithTimeout(endpoint, options = {}) {
     if (this.qaSimulation.simulateApiError) {
-      const err = new Error('Simulación QA activa: fallo de comunicación con API externa (RN108).');
+      const err = new Error('No pudimos conectar con el servicio musical. Intenta de nuevo.');
       err.code = 'TIMEOUT';
       throw err;
     }
@@ -144,7 +144,7 @@ class ApiClient {
     );
 
     if (!playlist?.canciones || playlist.canciones.length < 5) {
-      const err = new Error('Menos de 5 canciones afines disponibles (RN104).');
+      const err = new Error('Menos de 5 canciones afines disponibles.');
       err.code = 'INSUFFICIENT_TRACKS';
       throw err;
     }

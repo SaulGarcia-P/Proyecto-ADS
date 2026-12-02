@@ -1,15 +1,34 @@
 import React from 'react';
-import { Heart, RotateCcw, Sparkles, Wifi, WifiOff } from 'lucide-react';
+import {
+  Heart,
+  LogIn,
+  LogOut,
+  RotateCcw,
+  Sparkles,
+  Wifi,
+  WifiOff,
+} from 'lucide-react';
+import { flexionarMood, textoPorGenero } from '../utils/genderHelper';
 
 export default function HeroHeader({
   visitorName,
+  genero,
+  activeUser,
   moodLabel,
   apiSource,
   isPersonalized,
   onStartQuiz,
   onOpenConfig,
+  onOpenLogin,
+  onLogout,
 }) {
   const initial = (visitorName || 'M').trim().charAt(0).toUpperCase();
+  const moodFlexionado = flexionarMood(moodLabel || 'Tranquila', genero);
+  const badgeTexto = isPersonalized
+    ? 'Perfil musical listo'
+    : activeUser
+    ? textoPorGenero(genero, 'Bienvenida de nuevo', 'Bienvenido de nuevo')
+    : textoPorGenero(genero, 'Modo invitada', 'Modo invitado');
 
   return (
     <header className="hero-header">
@@ -58,7 +77,6 @@ export default function HeroHeader({
           strokeWidth="1.3"
           opacity="0.7"
         />
-        {/* Destellos */}
         <circle cx="640" cy="48" r="1.8" fill="#e9d5ff" opacity="0.85" />
         <circle cx="845" cy="70" r="2.2" fill="#c084fc" opacity="0.75" />
         <circle cx="968" cy="145" r="1.6" fill="#f5d0fe" opacity="0.85" />
@@ -66,7 +84,6 @@ export default function HeroHeader({
       </svg>
 
       <div className="hero-left-group">
-        {/* Audífonos neón estilizados basados en el mockup */}
         <div className="hero-headphones-wrap" aria-hidden="true">
           <svg viewBox="0 0 130 130" fill="none">
             <defs>
@@ -76,7 +93,6 @@ export default function HeroHeader({
                 <stop offset="100%" stopColor="#f472b6" />
               </linearGradient>
             </defs>
-            {/* Arco superior */}
             <path
               d="M27 72 C25 38 44 18 66 18 C88 18 106 38 103 72"
               stroke="url(#hpNeon)"
@@ -90,7 +106,6 @@ export default function HeroHeader({
               strokeLinecap="round"
               opacity="0.75"
             />
-            {/* Almohadillas */}
             <rect
               x="16"
               y="66"
@@ -111,7 +126,6 @@ export default function HeroHeader({
               strokeWidth="3.5"
               fill="rgba(168, 85, 247, 0.14)"
             />
-            {/* Ondas internas y notas musicales */}
             <path
               d="M52 78 Q58 66 64 78 T76 76"
               stroke="#e9d5ff"
@@ -140,11 +154,11 @@ export default function HeroHeader({
             <span>Hola {visitorName}</span>
             <Heart size={16} color="#c084fc" />
             <span className="pill-tag" style={{ fontSize: '0.7rem', padding: '2px 9px' }}>
-              {isPersonalized ? 'Perfil calculado' : 'Modo bienvenida · RN101'}
+              {badgeTexto}
             </span>
           </div>
           <h1 className="hero-subtitle">Hoy te sientes...</h1>
-          <span className="hero-mood-word">{moodLabel || 'Tranquila'}</span>
+          <span className="hero-mood-word">{moodFlexionado}</span>
         </div>
       </div>
 
@@ -153,10 +167,15 @@ export default function HeroHeader({
           type="button"
           className="visitor-chip"
           onClick={onOpenConfig}
-          title="Configuración de sesión y modo API"
+          title="Configuración de perfil y género"
         >
           <span className="visitor-avatar">{initial}</span>
-          <span>{visitorName} · Visitante</span>
+          <span>
+            {visitorName} ·{' '}
+            {activeUser
+              ? textoPorGenero(genero, 'Conectada', 'Conectado')
+              : textoPorGenero(genero, 'Invitada', 'Invitado')}
+          </span>
           {apiSource === 'api' ? (
             <Wifi size={14} color="#34d399" />
           ) : (
@@ -165,6 +184,28 @@ export default function HeroHeader({
         </button>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+          {activeUser ? (
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={onLogout}
+              title="Cerrar sesión actual"
+            >
+              <LogOut size={15} />
+              <span>Cerrar sesión</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={onOpenLogin}
+              title="Iniciar sesión o crear cuenta"
+            >
+              <LogIn size={15} />
+              <span>Iniciar sesión</span>
+            </button>
+          )}
+
           <button type="button" className="btn-secondary" onClick={onStartQuiz}>
             {isPersonalized ? <RotateCcw size={15} /> : <Sparkles size={15} />}
             <span>{isPersonalized ? 'Repetir quiz' : 'Personalizar con quiz'}</span>
