@@ -1,0 +1,113 @@
+import React from 'react';
+import { ExternalLink, Headphones, Pause, Play, Radio } from 'lucide-react';
+import { formatearDuracion } from '../utils/coverArt';
+
+/**
+ * ReproductorEmbed (Sección 14.5, HU-04, RN105).
+ * Incrusta el iframe oficial del proveedor externo cuando existe embedUrl,
+ * o ofrece una vista previa controlada sin alojar archivos de audio propios.
+ */
+export default function ReproductorEmbed({
+  cancion,
+  isPlaying,
+  onTogglePlay,
+  progresoSeg,
+}) {
+  if (!cancion) return null;
+
+  const tieneIframeReal =
+    typeof cancion.embedUrl === 'string' &&
+    cancion.embedUrl.startsWith('https://open.spotify.com/embed/');
+
+  return (
+    <div
+      className="glass-panel"
+      style={{
+        padding: 16,
+        background: 'rgba(13, 8, 28, 0.72)',
+        borderColor: 'rgba(192, 132, 252, 0.24)',
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 12,
+          marginBottom: 12,
+          flexWrap: 'wrap',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Radio size={16} color="#c084fc" />
+          <strong style={{ fontSize: '0.86rem' }}>
+            Reproductor embebido ({cancion.provOrig || 'Spotify'} · RN105)
+          </strong>
+        </div>
+
+        <a
+          href={cancion.externalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-ghost"
+          style={{ fontSize: '0.78rem', padding: '5px 10px' }}
+        >
+          <span>Abrir en {cancion.provOrig || 'Spotify'}</span>
+          <ExternalLink size={13} />
+        </a>
+      </div>
+
+      {tieneIframeReal ? (
+        <iframe
+          title={`Reproductor de ${cancion.titulo}`}
+          src={cancion.embedUrl}
+          width="100%"
+          height="152"
+          frameBorder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          style={{ borderRadius: 12 }}
+        />
+      ) : (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 14,
+            padding: '12px 14px',
+            borderRadius: 12,
+            background: 'linear-gradient(120deg, rgba(88, 28, 135, 0.34), rgba(17, 10, 36, 0.86))',
+            border: '1px solid rgba(168, 85, 247, 0.22)',
+            flexWrap: 'wrap',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <button
+              type="button"
+              className="btn-play-circle"
+              style={{ width: 42, height: 42 }}
+              onClick={onTogglePlay}
+              aria-label={isPlaying ? 'Pausar muestra' : 'Escuchar muestra de 30 segundos'}
+            >
+              {isPlaying ? <Pause size={18} /> : <Play size={18} style={{ marginLeft: 2 }} />}
+            </button>
+            <div>
+              <div style={{ fontSize: '0.86rem', fontWeight: 600 }}>
+                Vista previa interactiva · {cancion.titulo}
+              </div>
+              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+                Simulación ambiental de 30s ({formatearDuracion(Math.min(30, progresoSeg))} / 0:30). Con el backend conectado se incrustará el widget oficial de {cancion.provOrig || 'Spotify'}.
+              </div>
+            </div>
+          </div>
+
+          <span className="pill-tag">
+            <Headphones size={12} />
+            <span>Preview RN105</span>
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}

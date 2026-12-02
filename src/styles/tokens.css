@@ -1,0 +1,51 @@
+:root {
+  /* Paleta nocturna violeta/índigo inspirada y mejorada del mockup */
+  --bg-cosmos: #07040f;
+  --bg-base: #0c071a;
+  --bg-sidebar: rgba(13, 8, 28, 0.92);
+  --bg-surface: rgba(25, 15, 50, 0.68);
+  --bg-surface-strong: rgba(31, 19, 62, 0.88);
+  --bg-surface-hover: rgba(44, 27, 86, 0.78);
+  --bg-player: rgba(11, 7, 24, 0.94);
+
+  /* Acentos púrpura/neón */
+  --accent-primary: #8b5cf6;
+  --accent-vivid: #9333ea;
+  --accent-bright: #a855f7;
+  --accent-soft: #c084fc;
+  --accent-glow: rgba(168, 85, 247, 0.45);
+  --accent-pink: #ec4899;
+
+  /* Texto */
+  --text-primary: #f8f6ff;
+  --text-secondary: #c4b5fd;
+  --text-muted: #9284b8;
+  --text-subtle: #6e6194;
+
+  /* Estados */
+  --status-success: #34d399;
+  --status-warning: #fbbf24;
+  --status-error: #fb7185;
+  --status-error-bg: rgba(244, 63, 94, 0.14);
+
+  /* Bordes y sombras */
+  --border-subtle: rgba(168, 85, 247, 0.16);
+  --border-glow: rgba(192, 132, 252, 0.36);
+  --shadow-card: 0 20px 50px rgba(4, 2, 12, 0.65);
+  --shadow-neon: 0 0 28px rgba(147, 51, 234, 0.45);
+
+  /* Tipografía */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-script: 'Caveat', cursive;
+
+  /* Radios y espaciado */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Dimensiones */
+  --sidebar-width: 248px;
+  --player-height: 84px;
+}
