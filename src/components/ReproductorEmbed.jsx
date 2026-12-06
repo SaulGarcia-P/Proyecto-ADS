@@ -4,7 +4,7 @@ import { formatearDuracion } from '../utils/coverArt';
 
 /**
  * ReproductorEmbed (Sección 14.5, HU-04, RN105).
- * Incrusta el iframe oficial del proveedor externo cuando existe embedUrl,
+ * Incrusta el iframe oficial de YouTube o Spotify cuando existe embedUrl,
  * o ofrece una vista previa controlada sin alojar archivos de audio propios.
  */
 export default function ReproductorEmbed({
@@ -15,9 +15,23 @@ export default function ReproductorEmbed({
 }) {
   if (!cancion) return null;
 
-  const tieneIframeReal =
+  const esYouTube =
+    typeof cancion.embedUrl === 'string' &&
+    (cancion.embedUrl.startsWith('https://www.youtube.com/embed/') ||
+      cancion.embedUrl.startsWith('https://www.youtube-nocookie.com/embed/'));
+
+  const esSpotify =
     typeof cancion.embedUrl === 'string' &&
     cancion.embedUrl.startsWith('https://open.spotify.com/embed/');
+
+  const tieneIframeReal = esYouTube || esSpotify;
+
+  // Si está pausado, quitamos autoplay=1 de la URL para que el iframe no arranque solo
+  const iframeSrc = tieneIframeReal
+    ? isPlaying
+      ? cancion.embedUrl
+      : cancion.embedUrl.replace('?autoplay=1', '')
+    : '';
 
   return (
     <div
@@ -41,7 +55,7 @@ export default function ReproductorEmbed({
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <Radio size={16} color="#c084fc" />
           <strong style={{ fontSize: '0.86rem' }}>
-            Reproductor embebido ({cancion.provOrig || 'Spotify'})
+            Reproductor embebido ({cancion.provOrig || 'YouTube'})
           </strong>
         </div>
 
@@ -52,19 +66,21 @@ export default function ReproductorEmbed({
           className="btn-ghost"
           style={{ fontSize: '0.78rem', padding: '5px 10px' }}
         >
-          <span>Abrir en {cancion.provOrig || 'Spotify'}</span>
+          <span>Abrir en {cancion.provOrig || 'YouTube'}</span>
           <ExternalLink size={13} />
         </a>
       </div>
 
       {tieneIframeReal ? (
         <iframe
+          key={`${cancion.trackId}-${isPlaying}`}
           title={`Reproductor de ${cancion.titulo}`}
-          src={cancion.embedUrl}
+          src={iframeSrc}
           width="100%"
-          height="152"
+          height={esYouTube ? '220' : '152'}
           frameBorder="0"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
           loading="lazy"
           style={{ borderRadius: 12 }}
         />
@@ -97,7 +113,7 @@ export default function ReproductorEmbed({
                 Vista previa interactiva · {cancion.titulo}
               </div>
               <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
-                Simulación ambiental de 30s ({formatearDuracion(Math.min(30, progresoSeg))} / 0:30). Con el backend conectado se incrustará el widget oficial de {cancion.provOrig || 'Spotify'}.
+                Simulación ambiental de 30s ({formatearDuracion(Math.min(30, progresoSeg))} / 0:30).
               </div>
             </div>
           </div>

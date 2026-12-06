@@ -149,7 +149,12 @@ export default function App() {
       return;
     }
 
-    ambientPreview.start(currentTrack.mood || resultado.moodLabel, volume);
+    if (currentTrack.embedUrl) {
+      ambientPreview.stop();
+      setShowEmbed(true);
+    } else {
+      ambientPreview.start(currentTrack.mood || resultado.moodLabel, volume);
+    }
     const interval = setInterval(() => {
       setProgresoSeg((prev) => {
         const dur = currentTrack.duracionSeg || 195;
@@ -327,6 +332,9 @@ export default function App() {
     setCurrentTrack(track);
     setProgresoSeg(0);
     setIsPlaying(true);
+    if (track.embedUrl) {
+      setShowEmbed(true);
+    }
   };
 
   const handlePrevNext = (direction) => {
@@ -438,7 +446,7 @@ export default function App() {
 
           {route === 'inicio' && (
             <ResultadoPage
-              cancion={resultado.cancion}
+              cancion={currentTrack || resultado.cancion}
               genero={genero}
               similarPreview={resultado.similarPreview}
               isPersonalized={resultado.isPersonalized}
