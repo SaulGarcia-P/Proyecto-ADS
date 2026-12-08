@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-de-contexto.md) · [Siguiente ➡️](modelo-crc.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Narrativa completa](../../NARRATIVA_COMPLETA.md) · [⬇️ Descargar .docx](../../narrativaEq4_Los_ADS.docx?raw=1) · [⬅️ Anterior](modelo-de-contexto.md) · [Siguiente ➡️](modelo-crc.md)
 
 # Características de alto nivel del sistema
 
@@ -49,4 +49,4 @@ La siguiente tabla vincula cada característica de alto nivel con los requerimie
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-de-contexto.md) · [Siguiente ➡️](modelo-crc.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Narrativa completa](../../NARRATIVA_COMPLETA.md) · [⬇️ Descargar .docx](../../narrativaEq4_Los_ADS.docx?raw=1) · [⬅️ Anterior](modelo-de-contexto.md) · [Siguiente ➡️](modelo-crc.md)

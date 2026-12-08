@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](algoritmos.md) · [Siguiente ➡️](../../ModDiseño/secciones/definicion-del-estilo-arquitectonico.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Narrativa completa](../../NARRATIVA_COMPLETA.md) · [⬇️ Descargar .docx](../../narrativaEq4_Los_ADS.docx?raw=1) · [⬅️ Anterior](algoritmos.md) · [Siguiente ➡️](../../ModDiseño/secciones/definicion-del-estilo-arquitectonico.md)
 
 # Flujo de navegación usando IU
 
@@ -10,4 +10,4 @@ Metodológicamente, esta navegación se aborda aplicando el concepto de Máquina
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](algoritmos.md) · [Siguiente ➡️](../../ModDiseño/secciones/definicion-del-estilo-arquitectonico.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Narrativa completa](../../NARRATIVA_COMPLETA.md) · [⬇️ Descargar .docx](../../narrativaEq4_Los_ADS.docx?raw=1) · [⬅️ Anterior](algoritmos.md) · [Siguiente ➡️](../../ModDiseño/secciones/definicion-del-estilo-arquitectonico.md)

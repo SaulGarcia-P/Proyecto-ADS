@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](historial-de-revisiones.md) · [Siguiente ➡️](requerimientos-de-software.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📖 Narrativa completa](../../NARRATIVA_COMPLETA.md) · [⬇️ Descargar .docx](../../narrativaEq4_Los_ADS.docx?raw=1) · [⬅️ Anterior](historial-de-revisiones.md) · [Siguiente ➡️](requerimientos-de-software.md)
 
 # Visión del producto:
 
@@ -8,4 +8,4 @@ A diferencia de un reproductor masivo complejo (como Spotify completo), nuestro 
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](historial-de-revisiones.md) · [Siguiente ➡️](requerimientos-de-software.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📖 Narrativa completa](../../NARRATIVA_COMPLETA.md) · [⬇️ Descargar .docx](../../narrativaEq4_Los_ADS.docx?raw=1) · [⬅️ Anterior](historial-de-revisiones.md) · [Siguiente ➡️](requerimientos-de-software.md)

@@ -20,18 +20,18 @@ Aplicación web de descubrimiento musical basada en un cuestionario breve (3 a 5
 ```text
 proy FindMus/
 ├── narrativaEq4_Los_ADS.docx  # Narrativa completa del proyecto (Word)
-├── Requerimientos/          # Módulo 2: Requerimientos, actores, reglas y Product Backlog
-├── ModAnalisis/             # Módulo 3: Ambiente, contexto, CRC, Dominio, comportamiento, algoritmos e IU
-├── ModDiseño/               # Módulo 4: Estilo arquitectónico, objetos, robustez, clases, componentes y despliegue
-├── Implementación/          # Código fuente React + Vite, Backend Express + MongoDB y pruebas
-└── VideoEntrega/            # Carpeta reservada para el video de entrega final
+├── Requerimientos/            # Módulo 2: Requerimientos, actores, reglas y Product Backlog
+├── ModAnalisis/               # Módulo 3: Ambiente, contexto, CRC, Dominio, comportamiento, algoritmos e IU
+├── ModDiseño/                 # Módulo 4: Estilo arquitectónico, objetos, robustez, clases, componentes y despliegue
+├── Implementación/            # Código fuente React + Vite, Backend Express + MongoDB y pruebas
+└── VideoEntrega/              # Carpeta reservada para el video de entrega final
 ```
 
 ### Accesos directos por carpeta
 
 | Entregable | Contenido | Acceso |
 | --- | --- | --- |
-| **Narrativa completa** | Documento `.docx` completo del proyecto | [narrativaEq4_Los_ADS.docx](narrativaEq4_Los_ADS.docx) |
+| **Narrativa completa** | Documento completo legible en GitHub + archivo `.docx` | [📖 Leer documento completo](NARRATIVA_COMPLETA.md) · [⬇️ narrativaEq4_Los_ADS.docx](narrativaEq4_Los_ADS.docx?raw=1) |
 | **Requerimientos** | Visión, RF/RNF, stakeholders, actores, reglas y Backlog | [Requerimientos/](Requerimientos/README.md) |
 | **Modelo de Análisis** | Ambiente, contexto, CRC, Dominio, Diccionario, comportamiento y algoritmos | [ModAnalisis/](ModAnalisis/README.md) |
 | **Modelo de Diseño** | Estilo arquitectónico, objetos, robustez, clases, componentes y despliegue | [ModDiseño/](ModDiseño/README.md) |
@@ -40,9 +40,13 @@ proy FindMus/
 
 ---
 
-## Documentación interactiva por contenido
+## Narrativa completa
 
-Despliega el bloque que te interese para abrir **únicamente la sección seleccionada**, o descarga la narrativa completa en [narrativaEq4_Los_ADS.docx](narrativaEq4_Los_ADS.docx):
+Consulta todo el documento del proyecto directamente en GitHub en **[📖 NARRATIVA_COMPLETA.md](NARRATIVA_COMPLETA.md)** o descarga el archivo original en **[⬇️ narrativaEq4_Los_ADS.docx](narrativaEq4_Los_ADS.docx?raw=1)**.
+
+### Documentación interactiva por contenido
+
+Despliega el módulo que te interese para abrir **únicamente la sección seleccionada**:
 
 <details>
 <summary><strong>1. Planeación</strong> — Introducción, propuesta, objetivos, metodología, arquitectura y cronograma</summary>

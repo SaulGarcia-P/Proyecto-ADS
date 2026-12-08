@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](caracteristicas-de-alto-nivel-del-sistema.md) · [Siguiente ➡️](modelo-de-dominio.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Narrativa completa](../../NARRATIVA_COMPLETA.md) · [⬇️ Descargar .docx](../../narrativaEq4_Los_ADS.docx?raw=1) · [⬅️ Anterior](caracteristicas-de-alto-nivel-del-sistema.md) · [Siguiente ➡️](modelo-de-dominio.md)
 
 # Modelo CRC
 
@@ -194,4 +194,4 @@ Finalmente, la siguiente matriz de trazabilidad vincula cada clase del modelo CR
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](caracteristicas-de-alto-nivel-del-sistema.md) · [Siguiente ➡️](modelo-de-dominio.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Narrativa completa](../../NARRATIVA_COMPLETA.md) · [⬇️ Descargar .docx](../../narrativaEq4_Los_ADS.docx?raw=1) · [⬅️ Anterior](caracteristicas-de-alto-nivel-del-sistema.md) · [Siguiente ➡️](modelo-de-dominio.md)

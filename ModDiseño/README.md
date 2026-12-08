@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../README.md) · [📝 Narrativa completa (.docx)](../narrativaEq4_Los_ADS.docx) · [⬅️ 3. Modelo de Análisis](../ModAnalisis/README.md)
+> [🏠 Inicio (README)](../README.md) · [📖 Narrativa completa](../NARRATIVA_COMPLETA.md) · [⬇️ Descargar .docx](../narrativaEq4_Los_ADS.docx?raw=1) · [⬅️ 3. Modelo de Análisis](../ModAnalisis/README.md)
 
 # 4. Modelo de Diseño
 
@@ -343,4 +343,4 @@ El documento base no fija un proveedor de alojamiento, por lo que el modelo usa 
 
 ---
 
-> [🏠 Inicio (README)](../README.md) · [📝 Narrativa completa (.docx)](../narrativaEq4_Los_ADS.docx) · [⬅️ 3. Modelo de Análisis](../ModAnalisis/README.md)
+> [🏠 Inicio (README)](../README.md) · [📖 Narrativa completa](../NARRATIVA_COMPLETA.md) · [⬇️ Descargar .docx](../narrativaEq4_Los_ADS.docx?raw=1) · [⬅️ 3. Modelo de Análisis](../ModAnalisis/README.md)
