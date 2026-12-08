@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../README.md) · [1. Planeación](01-planeacion.md) · [2. Requerimientos](02-requerimientos.md) · [3. Modelo de Análisis](03-modelo-analisis.md) · [4. Modelo de Diseño](04-modelo-diseno.md)
+> [🏠 Inicio (README)](../README.md) · [1. Planeación](01-planeacion.md) · [2. Requerimientos](../Requerimientos/README.md) · [3. Modelo de Análisis](../ModAnalisis/README.md) · [4. Modelo de Diseño](../ModDiseño/README.md)
 
 <p align="center">
   <img src="images/image1.png" alt="Escudo Instituto Politécnico Nacional (IPN)" height="95" />

@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../README.md) · [📖 Documentación completa](DOCUMENTACION_COMPLETA.md) · [2. Requerimientos ➡️](02-requerimientos.md)
+> [🏠 Inicio (README)](../README.md) · [📖 Documentación completa](DOCUMENTACION_COMPLETA.md) · [2. Requerimientos ➡️](../Requerimientos/README.md)
 
 # 1. Planeación
 
@@ -98,4 +98,4 @@ El cuarto nivel muestra cómo se puede organizar el código interno del backend.
 
 ---
 
-> [🏠 Inicio (README)](../README.md) · [📖 Documentación completa](DOCUMENTACION_COMPLETA.md) · [2. Requerimientos ➡️](02-requerimientos.md)
+> [🏠 Inicio (README)](../README.md) · [📖 Documentación completa](DOCUMENTACION_COMPLETA.md) · [2. Requerimientos ➡️](../Requerimientos/README.md)
