@@ -831,6 +831,57 @@ Finalmente, la siguiente matriz de trazabilidad vincula cada clase del modelo CR
 
 ### Modelo de Dominio
 
+En esta parte representamos los principales conceptos que intervienen en el proceso de descubrimiento y recomendación musical, así como las relaciones que existen entre ellos. Su propósito es establecer una representación conceptual del sistema, identificando las entidades, características y las debidas asociaciones necesarias para cumplir con los requerimientos funcionales.
+
+Este modelo se construye a partir de las clases candidatas identificadas en el Modelo CRC, las reglas de negocio y el Diccionario de Datos. Se centra en los elementos relacionados con el cuestionario musical, la construcción del perfil del usuario, la recomendación de canciones y la generación de playlists.
+
+#### Identificación de entidades y conceptos del dominio
+
+| Entidad o concepto | Descripción |
+| --- | --- |
+| Quiz | Representa una ejecución del cuestionario mediante el cual se recopilan las preferencias musicales del usuario. |
+| Pregunta | Contiene el enunciado y las opciones que se presentan durante el cuestionario. |
+| Respuesta | Representa la opción seleccionada por el usuario para una pregunta determinada. |
+| PerfilMusical | Representa el conjunto de características musicales obtenido al procesar las respuestas del quiz. |
+| EtiquetaSemilla | Representa los parámetros normalizados de género, energía, época, estado de ánimo y exclusiones que permiten orientar la recomendación. |
+| Canción | Representa una pista musical obtenida del proveedor externo, incluyendo sus metadatos y datos de atribución. |
+| Playlist | Representa una colección de canciones relacionadas, generada a partir de una canción principal o de recomendaciones anteriores. |
+| Historial | Representa el conjunto de recomendaciones musicales registradas para su consulta posterior. |
+
+Además, no debemos olvidar los siguientes conceptos que nos permiten realizar las operaciones del dominio:
+
+- MotorRecomendacion: procesa el perfil musical y selecciona la canción principal; también permite generar playlists relacionadas.
+- ClienteAPIExterna: establece la comunicación con el proveedor de música para consultar canciones y obtener sus metadatos.
+- RepositorioHistorial: permite almacenar y recuperar los registros de recomendaciones.
+- GestorErrores: administra las situaciones en las que el cuestionario está incompleto, la API presenta fallos o no existen suficientes canciones para generar una playlist.
+
+#### Relaciones entre los elementos del dominio
+
+- Quiz – Pregunta: un quiz está compuesto por un conjunto de entre 3 y 5 preguntas. Estas deben responderse en su totalidad para continuar con la generación de una recomendación (RN102).
+- Pregunta – Respuesta: cada pregunta puede tener diferentes opciones de respuesta, de las cuales el usuario selecciona una durante la ejecución del cuestionario.
+- Respuesta – PerfilMusical: las respuestas seleccionadas se procesan mediante la tabla de conversión definida en la regla RN109 para construir el perfil musical.
+- PerfilMusical – EtiquetaSemilla: el perfil contiene las etiquetas y parámetros normalizados que describen las preferencias musicales del usuario y sirven como referencia para el motor de recomendación.
+- MotorRecomendacion – Cancion: el motor utiliza el perfil musical para consultar canciones candidatas y seleccionar exactamente una canción principal por ejecución del quiz (RN103).
+- Cancion – Playlist: una canción principal puede utilizarse como semilla para generar una playlist con canciones afines. Para que la lista sea válida debe contener al menos cinco canciones (RN104 y RN107).
+- Cancion – Historial: cada recomendación principal genera un registro con los metadatos de la canción para permitir su consulta posterior mediante el historial (RF-05).
+- Historial – Playlist: las recomendaciones registradas pueden utilizarse para construir una playlist histórica, reuniendo las canciones obtenidas anteriormente.
+
+#### Reglas y restricciones del dominio
+
+El modelo considera las siguientes restricciones que determinan la relación entre sus elementos:
+
+- El usuario puede utilizar el cuestionario sin necesidad de autenticarse (RN101).
+- Todas las preguntas deben tener una respuesta antes de generar una recomendación (RN102).
+- Cada ejecución del quiz produce una sola canción principal (RN103).
+- Una playlist derivada requiere un mínimo de cinco canciones afines (RN104).
+- Las respuestas del quiz y el perfil musical no deben persistirse más allá de la sesión del navegador (RN106).
+- La canción principal debe utilizarse como semilla para generar la playlist derivada (RN107).
+- Los metadatos de las canciones deben conservar la atribución correspondiente al proveedor y a sus titulares de derechos (RFX-01).
+
+#### Representación gráfica del dominio
+
+![Representación gráfica del dominio de FindMus](docs/images/image9.png)
+
 ### Diccionario de datos
 
 El presente Diccionario de Datos de FindMus, define las estructuras de datos lógicas independientes de la implementación física y será sometido a refinamiento durante la etapa de Diseño una vez concretado el esquema final de respuestas de la API externa y el algoritmo de ponderación.
@@ -956,6 +1007,115 @@ La presente sección detalla de manera formal e inequívoca los requerimientos f
 
 ### Modelo de comportamiento
 
+Vamos a ver cómo funciona el sistema durante su ejecución: qué acciones realiza el usuario, cómo responde la aplicación y cómo interactúan sus componentes para generar una recomendación musical.
+
+A diferencia del Modelo de Dominio, que describe los elementos y sus relaciones, aquí vamos a representar el comportamiento dinámico del sistema. El comportamiento de FindMus se organiza alrededor de un proceso principal: recopilar las preferencias musicales del usuario mediante un cuestionario breve, procesar sus respuestas para construir un perfil musical temporal y utilizarlo para obtener una recomendación.
+
+#### Comportamiento general del sistema
+
+El funcionamiento de FindMus se divide en las etapas siguientes:
+
+#### 1. Inicio de la interacción
+
+El usuario ingresa a la aplicación y encuentra la opción para comenzar el cuestionario musical. No es necesario crear una cuenta ni iniciar sesión para utilizar la funcionalidad principal del sistema.
+
+#### 2. Aplicación del cuestionario
+
+El sistema presenta un conjunto de entre 3 y 5 preguntas relacionadas con las preferencias musicales del usuario. Cada pregunta contiene diferentes opciones de respuesta que permiten identificar características de sus gustos.
+
+#### 3. Validación de respuestas
+
+Antes de continuar, el sistema verifica que todas las preguntas hayan sido respondidas. Si existe alguna respuesta pendiente, se solicita al usuario completarla para poder avanzar.
+
+#### 4. Construcción del perfil musical
+
+Una vez completado el cuestionario, las respuestas son procesadas mediante una tabla de conversión que permite transformarlas en parámetros musicales normalizados. Estos parámetros conforman un perfil musical temporal que orienta la búsqueda de canciones.
+
+#### 5. Generación de recomendación
+
+El motor de recomendación utiliza el perfil musical para consultar canciones candidatas mediante el proveedor externo de música. Posteriormente, selecciona una canción principal que representa la recomendación obtenida para esa ejecución del cuestionario.
+
+#### 6. Generación de playlist
+
+A partir de la canción principal, el sistema realiza una búsqueda de canciones relacionadas para construir una playlist. Esta debe contener al menos cinco canciones para considerarse válida.
+
+#### 7. Presentación de resultados
+
+Finalmente, la aplicación presenta la canción recomendada y la playlist correspondiente. El usuario puede consultar la información musical obtenida y continuar explorando las canciones sugeridas.
+
+#### 8. Registro en el historial
+
+La recomendación principal se registra para permitir su consulta posterior. El historial conserva los metadatos de las canciones recomendadas, sin almacenar las respuestas del cuestionario ni el perfil musical temporal.
+
+#### Diagrama de actividades
+
+El diagrama de actividades representa la secuencia de acciones que se ejecutan durante el proceso principal de FindMus. También permite identificar los puntos de decisión y las condiciones necesarias para continuar con la recomendación musical.
+
+El flujo comienza cuando el usuario inicia el cuestionario y termina cuando se muestran los resultados. Durante el proceso se contemplan validaciones para evitar que el sistema genere recomendaciones con información incompleta.
+
+#### Diagrama de secuencia
+
+El diagrama de secuencia representa la comunicación entre el usuario, la interfaz de FindMus, el módulo encargado del cuestionario, el motor de recomendación y el proveedor externo de música.
+
+La interacción comienza cuando el usuario solicita iniciar el cuestionario. La interfaz presenta las preguntas y recibe las respuestas seleccionadas. Posteriormente, estas son enviadas al módulo de procesamiento para construir el perfil musical temporal.
+
+Una vez generado el perfil, el motor de recomendación realiza las consultas necesarias al proveedor externo para obtener canciones candidatas. Después de seleccionar la canción principal, solicita canciones relacionadas para construir la playlist y devuelve los resultados a la interfaz.
+
+Finalmente, la recomendación principal se registra en el historial y los resultados se presentan al usuario.
+
+#### Escenarios de comportamiento
+
+Para describir las diferentes situaciones que pueden presentarse durante la ejecución del sistema, se identifican los siguientes escenarios:
+
+**Escenario principal: generación de recomendación musical**
+
+- El usuario ingresa a FindMus.
+- Selecciona la opción para comenzar el cuestionario.
+- Responde todas las preguntas presentadas.
+- El sistema valida que no existan respuestas pendientes.
+- Se construye el perfil musical temporal.
+- El motor de recomendación consulta canciones al proveedor externo.
+- Se selecciona una canción principal.
+- Se genera una playlist con canciones relacionadas.
+- La recomendación se registra en el historial.
+- El sistema muestra los resultados al usuario.
+
+**Escenario alternativo 1: cuestionario incompleto**
+
+- El usuario deja una o más preguntas sin responder.
+- El sistema identifica que existen respuestas pendientes.
+- Se solicita completar las preguntas faltantes.
+- No se inicia el proceso de recomendación hasta que el cuestionario esté completo.
+
+**Escenario alternativo 2: error en el proveedor externo**
+
+- El motor de recomendación solicita información musical al proveedor externo.
+- El servicio no responde o devuelve un error.
+- El sistema identifica que no fue posible completar la consulta.
+- Se informa al usuario que ocurrió un problema al obtener las recomendaciones.
+
+**Escenario alternativo 3: cantidad insuficiente de canciones**
+
+- El sistema obtiene una canción principal.
+- Se solicitan canciones relacionadas para construir la playlist.
+- El resultado contiene menos de cinco canciones.
+- La playlist no cumple con la cantidad mínima establecida.
+- El sistema identifica que no se pudo generar una playlist válida.
+
+#### Consideraciones del comportamiento
+
+El comportamiento del sistema debe respetar las reglas de negocio establecidas durante el análisis de requerimientos:
+
+- El cuestionario puede utilizarse sin autenticación (RN101).
+- Se requiere responder todas las preguntas antes de generar una recomendación (RN102).
+- Cada ejecución del cuestionario produce una sola canción principal (RN103).
+- La playlist debe contener un mínimo de cinco canciones (RN104).
+- Las respuestas y el perfil musical son temporales y no deben persistirse más allá de la sesión del navegador (RN106).
+- La canción principal funciona como punto de partida para generar la playlist relacionada (RN107).
+- Los metadatos de las canciones deben conservar la atribución correspondiente (RFX-01).
+
+En conclusión, el Modelo de Comportamiento permite comprender cómo se desarrolla el proceso de recomendación musical de FindMus, identificando las interacciones entre sus componentes, las decisiones que determinan el flujo de ejecución y las situaciones alternativas que pueden presentarse. Esta representación sirve como base para el desarrollo posterior de los algoritmos y los modelos de interacción del sistema.
+
 ### Algoritmos
 
 A base de el establecimiento de reglas de negocio y requerimientos que condicionan el algoritmo central: RN102, RN103, RN104, RN107, RN109 y RF-05. Con base en ellas, se propone documentar el algoritmo con los tres artefactos complementarios como lo son, diagrama de flujo para la lógica de decisión, pseudocódigo para la precisión del calculo y un diagrama de actividades UML para el flujo de actividades entre capas.
@@ -964,7 +1124,7 @@ A base de el establecimiento de reglas de negocio y requerimientos que condicion
 
 Distingue el flujo principal que va desde la carga del quiz hasta la generación de la playlist y el registro en el historial local.
 
-![Diagrama de flujo del algoritmo de recomendación FindMus](docs/images/image9.png)
+![Diagrama de flujo del algoritmo de recomendación FindMus](docs/images/image10.png)
 
 #### Pseudocódigo
 
@@ -1055,7 +1215,7 @@ Tomando en cuenta que los pesos PESO_AFINIDAD y PESO_NOVEDAD son parámetros aju
 
 Este diagrama muestra el reparto de responsabilidades entre el actor Usuario, la capa de presentación/ cliente web y el backend, con los servicios externos como participantes.
 
-![Diagrama de actividades UML de FindMus](docs/images/image10.png)
+![Diagrama de actividades UML de FindMus](docs/images/image11.png)
 
 #### Flujo de navegación usando IU
 
@@ -1063,7 +1223,7 @@ Para definir la experiencia del usuario, el diseño de la interfaz de FindMus se
 
 Metodológicamente, esta navegación se aborda aplicando el concepto de Máquinas de Estados. En este modelo, cada pantalla o vista de la interfaz representa un estado (por ejemplo: Inicio, Cuestionario, Cargando, Recomendación), mientras que las acciones del usuario representan las transiciones que permiten el paso de un estado a otro.
 
-![Flujo de navegación usando interfaz de usuario (IU)](docs/images/image11.png)
+![Flujo de navegación usando interfaz de usuario (IU)](docs/images/image12.png)
 
 ---
 
@@ -1234,7 +1394,7 @@ Quiz, respuestas y perfil musical
 
 Quiz compone de 3 a 5 Preguntas (RF-01) y valida que todas estén respondidas antes de continuar (RN102). Cada Respuesta se traduce a una EtiquetaSemilla, un value object inmutable, según la tabla única de RN109, y con esas etiquetas Quiz construye el PerfilMusical que recibirá el motor. Quiz puede reiniciarse (RF-04). Ni las respuestas ni el perfil se persisten (RN106).
 
-![Figura 14.1. Clases de dominio: quiz y perfil musical](docs/images/image12.png)
+![Figura 14.1. Clases de dominio: quiz y perfil musical](docs/images/image13.png)
 
 **Figura 14.1. Clases de dominio: quiz y perfil musical.**
 
@@ -1242,7 +1402,7 @@ Canción, playlist e historial
 
 Cancion guarda los metadatos del proveedor, incluido su origen (RFX-01). Playlist agrega al menos 5 canciones afines (RN104) y puede ser derivada de una canción principal (RN107) o histórica (RF-05). Historial registra cada recomendación mediante RegistroHistorial, que conserva solo metadatos de la canción y nunca el quiz (RN106).
 
-![Figura 14.2. Clases de dominio: canción, playlist e historial](docs/images/image13.png)
+![Figura 14.2. Clases de dominio: canción, playlist e historial](docs/images/image14.png)
 
 **Figura 14.2. Clases de dominio: canción, playlist e historial.**
 
@@ -1250,7 +1410,7 @@ Cancion guarda los metadatos del proveedor, incluido su origen (RFX-01). Playlis
 
 MotorRecomendacion es un servicio de dominio independiente del proveedor musical (RNF-03): obtiene candidatas mediante la interfaz ClienteAPIExterna, calcula afinidad y novedad (RN103) y genera la playlist cuando hay al menos 5 canciones, usando la principal como semilla (RN104, RN107). ClienteSpotify y ClienteLastFm implementan la interfaz, guardan las credenciales solo en el servidor y aplican un tiempo de espera de 3 s. Los fallos se notifican a GestorErrores (RN108), que también informa preguntas faltantes (RN102) y playlists con menos de 5 canciones (RN104). RepositorioHistorial persiste el historial en el navegador mediante localStorage.
 
-![Figura 14.3. Servicios de dominio e infraestructura](docs/images/image14.png)
+![Figura 14.3. Servicios de dominio e infraestructura](docs/images/image15.png)
 
 **Figura 14.3. Servicios de dominio e infraestructura.**
 
@@ -1258,7 +1418,7 @@ MotorRecomendacion es un servicio de dominio independiente del proveedor musical
 
 Cada controlador atiende los endpoints de la API REST (sección 15.5), valida la petición y delega en las clases de dominio y servicio. No contienen reglas de negocio.
 
-![Figura 14.4. Controladores y sus dependencias](docs/images/image15.png)
+![Figura 14.4. Controladores y sus dependencias](docs/images/image16.png)
 
 **Figura 14.4. Controladores y sus dependencias.**
 
@@ -1266,7 +1426,7 @@ Cada controlador atiende los endpoints de la API REST (sección 15.5), valida la
 
 La interfaz web se organiza en componentes de React. App enruta entre vistas; QuizPage atiende HU-01, ResultadoPage HU-02 y HU-05, PlaylistPage HU-03 y ReproductorEmbed HU-04. Toda comunicación con el backend se concentra en ApiClient.
 
-![Figura 14.5. Clases de la capa de presentación (React)](docs/images/image16.png)
+![Figura 14.5. Clases de la capa de presentación (React)](docs/images/image17.png)
 
 **Figura 14.5. Clases de la capa de presentación (React).**
 
@@ -1309,7 +1469,7 @@ El diagrama de componentes UML muestra las unidades de software de FindMus, sus 
 
 FindMus consta de dos componentes propios (interfaz web y API REST) y dos servicios externos (API del proveedor y widget embebido). La interfaz web nunca accede directamente a la API del proveedor: todo pasa por la API REST, que protege las credenciales (S-03).
 
-![Figura 15.1. Diagrama de componentes: vista general](docs/images/image17.png)
+![Figura 15.1. Diagrama de componentes: vista general](docs/images/image18.png)
 
 **Figura 15.1. Diagrama de componentes: vista general.**
 
@@ -1317,7 +1477,7 @@ FindMus consta de dos componentes propios (interfaz web y API REST) y dos servic
 
 Los componentes del backend agrupan las clases de la sección 14 y se comunican solo mediante interfaces (IQuiz, IRecomendacion, IHistorial, IClienteAPIExterna, IRepositorio, IErrores). Así, el proveedor musical puede sustituirse sin afectar la lógica de negocio.
 
-![Figura 15.2. Diagrama de componentes: descomposición del backend](docs/images/image18.png)
+![Figura 15.2. Diagrama de componentes: descomposición del backend](docs/images/image19.png)
 
 **Figura 15.2. Diagrama de componentes: descomposición del backend.**
 
@@ -1358,7 +1518,7 @@ El documento base no fija un proveedor de alojamiento, por lo que el modelo usa 
 
 #### Diagrama de despliegue
 
-![Figura 16.1. Diagrama de despliegue de FindMus](docs/images/image19.png)
+![Figura 16.1. Diagrama de despliegue de FindMus](docs/images/image20.png)
 
 **Figura 16.1. Diagrama de despliegue de FindMus.**
 
