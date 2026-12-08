@@ -33,13 +33,31 @@ A diferencia de los algoritmos tradicionales enfocados en reforzar burbujas repe
 El sistema sigue una arquitectura cliente-servidor organizada en capas y patrón MVC:
 
 - **Capa de presentación (Frontend):** SPA en React, JavaScript, HTML y CSS (`rama frontend`).
-- **Capa de lógica de negocio (Backend):** API REST en Node.js y Express.
-- **Capa de persistencia:** MongoDB + Mongoose para metadatos del historial de recomendaciones (las respuestas crudas del quiz no se persisten).
-- **Servicios externos:** API de proveedor musical (Spotify Web API / Last.fm) y widget reproductor embebido.
+- **Capa de lógica de negocio (Backend):** API REST en Node.js y Express (`rama backend`).
+- **Capa de persistencia:** MongoDB + Mongoose (con respaldo en memoria) para metadatos del historial de recomendaciones (las respuestas crudas del quiz no se persisten).
+- **Servicios externos:** YouTube Data API v3 y reproductor embebido integrado en la interfaz.
+
+---
+
+## Ejecución Local (Frontend + Backend)
+
+1. **Backend (`http://localhost:3000`):**
+   ```powershell
+   cd backend
+   npm.cmd install
+   npm.cmd start
+   ```
+2. **Frontend (`http://localhost:5173`):**
+   ```powershell
+   npm.cmd install
+   npm.cmd run dev
+   ```
 
 ---
 
 ## Estructura de Ramas
 
 - `main`: Rama base del proyecto con la estructura general y documentación raíz.
+- `backend`: Implementación de la API REST en Express e integración con YouTube Data API.
 - `frontend`: Desarrollo de la arquitectura e interfaz web de FindMus en React.
+- `Merge_Backend-Frontend`: Integración unificada de backend y frontend con los últimos ajustes de interfaz y reproductor embebido.
