@@ -1,16 +1,23 @@
 import React from 'react';
 import { Heart, Sparkles } from 'lucide-react';
+import ReproductorEmbed from '../components/ReproductorEmbed';
 import TrackListRow from '../components/TrackListRow';
 
 export default function FavoritosPage({
   favoritos,
   currentCancion,
   isPlaying,
+  progresoSeg,
   favoriteIds,
   onPlayTrack,
   onToggleFavorite,
   onStartQuiz,
 }) {
+  const cancionActiva =
+    favoritos.find((fav) => fav.trackId === currentCancion?.trackId) || favoritos[0] || null;
+  const reproductorActivo =
+    Boolean(isPlaying && cancionActiva && currentCancion?.trackId === cancionActiva.trackId);
+
   return (
     <section className="animate-in" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
       <div
@@ -33,7 +40,7 @@ export default function FavoritosPage({
             Tus canciones favoritas
           </h2>
           <p style={{ margin: '6px 0 0', fontSize: '0.86rem', color: 'var(--text-muted)' }}>
-            Temas que marcaste durante tus sesiones de descubrimiento musical.
+            Temas que marcaste durante tus sesiones de descubrimiento musical, listos para reproducirse aquí.
           </p>
         </div>
 
@@ -42,6 +49,15 @@ export default function FavoritosPage({
           <span>Descubrir más música</span>
         </button>
       </div>
+
+      {cancionActiva && (
+        <ReproductorEmbed
+          cancion={cancionActiva}
+          isPlaying={reproductorActivo}
+          onTogglePlay={() => onPlayTrack(cancionActiva)}
+          progresoSeg={progresoSeg}
+        />
+      )}
 
       {favoritos.length > 0 ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

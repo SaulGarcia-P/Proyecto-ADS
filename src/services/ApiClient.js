@@ -17,7 +17,7 @@ import {
 class ApiClient {
   constructor(baseUrl = import.meta.env?.VITE_API_BASE_URL || '/api') {
     this.baseUrl = baseUrl;
-    this.timeoutMs = 3000;
+    this.timeoutMs = 5000;
     this.mode = import.meta.env?.VITE_API_MODE || 'demo'; // 'demo' | 'auto' | 'live'
     this.qaSimulation = {
       simulateApiError: false,

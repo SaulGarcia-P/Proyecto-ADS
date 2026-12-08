@@ -12,7 +12,7 @@ export function crearMensajePreguntaFaltante(faltantes) {
 
 export function crearMensajeFalloAPI(error) {
   if (error?.name === 'AbortError' || error?.code === 'TIMEOUT') {
-    return 'El servicio musical tardó más de 3 segundos en responder. Puedes reintentar sin perder tus respuestas.';
+    return 'El servicio musical tardó demasiado en responder. Puedes reintentar sin perder tus respuestas.';
   }
   if (error?.code === 'INSUFFICIENT_TRACKS') {
     return 'No fue posible generar la playlist porque el catálogo devolvió menos de 5 canciones afines. Puedes reiniciar el quiz o probar otra combinación.';

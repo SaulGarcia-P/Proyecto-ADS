@@ -21,10 +21,10 @@ const EPOCA_MAP = {
 
 const VALOR_MAP = {
   A: { valencia: 0.48, energiaDelta: 0.2, mood: 'Rebelde', tag: 'Energía rebelde' },
-  B: { valencia: 0.52, energiaDelta: -0.1, mood: 'Sofisticada', tag: 'Elegancia sonora' },
-  C: { valencia: 0.9, energiaDelta: 0.22, mood: 'Festiva', tag: 'Ritmo y baile' },
-  D: { valencia: 0.18, energiaDelta: -0.22, mood: 'Tranquila', tag: 'Introspección' },
-  E: { valencia: 0.56, energiaDelta: 0.08, mood: 'Visionaria', tag: 'Vanguardia' },
+  B: { valencia: 0.52, energiaDelta: -0.1, mood: 'Sofisticado', tag: 'Elegancia sonora' },
+  C: { valencia: 0.9, energiaDelta: 0.22, mood: 'Festivo', tag: 'Ritmo y baile' },
+  D: { valencia: 0.18, energiaDelta: -0.22, mood: 'Tranquilo', tag: 'Introspección' },
+  E: { valencia: 0.56, energiaDelta: 0.08, mood: 'Visionario', tag: 'Vanguardia' },
 };
 
 const DESCUBRIMIENTO_MAP = {

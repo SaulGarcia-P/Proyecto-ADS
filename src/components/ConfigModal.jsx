@@ -1,16 +1,10 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ShieldCheck, Sliders, Sparkles, X } from 'lucide-react';
-import {
-  flexionarMood,
-  inferirGeneroPorNombre,
-  textoPorGenero,
-} from '../utils/genderHelper';
+import React, { useEffect, useState } from 'react';
+import { ShieldCheck, Sliders, X } from 'lucide-react';
 
 export default function ConfigModal({
   open,
   onClose,
   visitorName,
-  generoPreferido,
   onSaveProfile,
   apiMode,
   onChangeApiMode,
@@ -18,25 +12,18 @@ export default function ConfigModal({
   onChangeQaSimulation,
 }) {
   const [nameInput, setNameInput] = useState(visitorName);
-  const [genderInput, setGenderInput] = useState(generoPreferido || 'auto');
 
   useEffect(() => {
     if (open) {
       setNameInput(visitorName);
-      setGenderInput(generoPreferido || 'auto');
     }
-  }, [open, visitorName, generoPreferido]);
-
-  const generoPreview = useMemo(
-    () => inferirGeneroPorNombre(nameInput || visitorName, genderInput),
-    [nameInput, visitorName, genderInput]
-  );
+  }, [open, visitorName]);
 
   if (!open) return null;
 
   const handleSave = (e) => {
     e.preventDefault();
-    onSaveProfile({ nombre: nameInput, generoPreferido: genderInput });
+    onSaveProfile({ nombre: nameInput });
   };
 
   return (
@@ -69,7 +56,7 @@ export default function ConfigModal({
         <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div>
             <label htmlFor="visitor-name-input" style={{ display: 'block', fontSize: '0.84rem', color: 'var(--text-secondary)', marginBottom: 6 }}>
-              Tu nombre de bienvenida
+              Nombre en sesión de Invitado
             </label>
             <div style={{ display: 'flex', gap: 8 }}>
               <input
@@ -77,7 +64,7 @@ export default function ConfigModal({
                 type="text"
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
-                placeholder="Ej. Saúl o Minerva"
+                placeholder="Invitado"
                 maxLength={28}
                 style={{
                   flex: 1,
@@ -91,36 +78,6 @@ export default function ConfigModal({
               <button type="submit" className="btn-primary" style={{ padding: '10px 16px' }}>
                 Guardar
               </button>
-            </div>
-
-            <div className="pill-tag" style={{ marginTop: 8 }}>
-              <Sparkles size={12} color="#c084fc" />
-              <span>
-                Tratamiento: {generoPreview === 'M' ? 'Masculino' : 'Femenino'} · &ldquo;Hoy te sientes... {flexionarMood('Tranquila', generoPreview)}&rdquo; ({textoPorGenero(generoPreview, 'Bienvenida', 'Bienvenido')})
-              </span>
-            </div>
-          </div>
-
-          <div>
-            <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginBottom: 8 }}>
-              Adaptación de género gramatical
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-              {[
-                { id: 'auto', label: 'Automático' },
-                { id: 'M', label: 'Masculino' },
-                { id: 'F', label: 'Femenino' },
-              ].map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setGenderInput(opt.id)}
-                  className={genderInput === opt.id ? 'btn-primary' : 'btn-secondary'}
-                  style={{ padding: '8px 10px', fontSize: '0.78rem' }}
-                >
-                  {opt.label}
-                </button>
-              ))}
             </div>
           </div>
 

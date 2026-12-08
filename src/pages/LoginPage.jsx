@@ -1,64 +1,15 @@
-import React, { useMemo, useState } from 'react';
+import React from 'react';
 import {
-  ArrowRight,
-  Eye,
-  EyeOff,
+  ArrowLeft,
+  Construction,
   Headphones,
   Lock,
   Mail,
   Sparkles,
-  User,
   UserCheck,
 } from 'lucide-react';
-import {
-  flexionarMood,
-  inferirGeneroPorNombre,
-  textoPorGenero,
-} from '../utils/genderHelper';
-import ErrorBanner from '../components/ErrorBanner';
 
-export default function LoginPage({
-  onLogin,
-  onRegister,
-  onDemoLogin,
-  onContinueGuest,
-}) {
-  const [tab, setTab] = useState('login'); // 'login' | 'register'
-  const [nombre, setNombre] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [generoPreferido, setGeneroPreferido] = useState('auto');
-  const [showPassword, setShowPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-
-  const generoPreview = useMemo(
-    () => inferirGeneroPorNombre(nombre || 'Saúl', generoPreferido),
-    [nombre, generoPreferido]
-  );
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError(null);
-    setLoading(true);
-
-    try {
-      if (tab === 'login') {
-        await onLogin({ email, password });
-      } else {
-        if (password !== confirmPassword) {
-          throw new Error('Las contraseñas no coinciden. Verifica ambos campos.');
-        }
-        await onRegister({ nombre, email, password, generoPreferido });
-      }
-    } catch (err) {
-      setError(err.message || 'Ocurrió un problema al iniciar sesión.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
+export default function LoginPage({ onContinueGuest }) {
   return (
     <div className="login-shell">
       <div className="glass-panel-strong login-card animate-in">
@@ -109,244 +60,126 @@ export default function LoginPage({
               <Headphones size={34} color="#e9d5ff" />
             </div>
 
-            <h1 style={{ margin: '18px 0 10px', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', lineHeight: 1.15 }}>
-              Descubre la música que aún no sabes que te encanta.
+            <h1 style={{ margin: '18px 0 10px', fontSize: 'clamp(1.6rem, 3vw, 2.15rem)', lineHeight: 1.15 }}>
+              Bienvenido a FindMus
             </h1>
             <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.94rem', lineHeight: 1.55 }}>
-              Inicia sesión para guardar tu experiencia personalizada o explora directamente con nuestro quiz musical de 5 preguntas.
+              Explora recomendaciones musicales únicas, playlists afines y tu reproductor embebido directamente como Invitado.
             </p>
           </div>
 
-          <div style={{ position: 'relative', zIndex: 2, marginTop: 28 }}>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 10 }}>
-              Acceso rápido de demostración:
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 2,
+              marginTop: 28,
+              padding: 14,
+              borderRadius: 14,
+              background: 'rgba(139, 92, 246, 0.14)',
+              border: '1px solid rgba(192, 132, 252, 0.28)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '0.86rem', color: '#e9d5ff' }}>
+              <UserCheck size={16} color="#c084fc" />
+              <span>Acceso libre como Invitado</span>
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={() => onDemoLogin('Saúl')}
-              >
-                <UserCheck size={15} color="#c084fc" />
-                <span>Entrar como Saúl</span>
-              </button>
-
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={() => onDemoLogin('Minerva')}
-              >
-                <UserCheck size={15} color="#f472b6" />
-                <span>Entrar como Minerva</span>
-              </button>
-            </div>
+            <p style={{ margin: '6px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+              No necesitas crear una cuenta para responder el quiz, escuchar tus canciones en el reproductor embebido ni consultar tu historial.
+            </p>
           </div>
         </div>
 
-        {/* Panel derecho formulario Login / Registro */}
+        {/* Panel derecho Login en construcción */}
         <div className="login-form-pane">
-          <div className="login-tabs" role="tablist" aria-label="Opciones de acceso">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === 'login'}
-              className={`login-tab ${tab === 'login' ? 'is-active' : ''}`}
-              onClick={() => {
-                setTab('login');
-                setError(null);
+          <div style={{ marginBottom: 16 }}>
+            <span
+              className="pill-tag"
+              style={{
+                background: 'rgba(251, 191, 36, 0.14)',
+                borderColor: 'rgba(251, 191, 36, 0.42)',
+                color: '#fde68a',
+                marginBottom: 12,
               }}
             >
-              Iniciar sesión
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === 'register'}
-              className={`login-tab ${tab === 'register' ? 'is-active' : ''}`}
-              onClick={() => {
-                setTab('register');
-                setError(null);
-              }}
-            >
-              Crear cuenta
-            </button>
-          </div>
+              <Construction size={14} color="#fbbf24" />
+              <span>Módulo en construcción</span>
+            </span>
 
-          <div style={{ marginBottom: 18 }}>
-            <h2 style={{ margin: '0 0 4px', fontSize: '1.35rem' }}>
-              {tab === 'login' ? 'Te damos la bienvenida' : 'Crea tu perfil musical'}
+            <h2 style={{ margin: '0 0 8px', fontSize: '1.45rem', fontWeight: 800 }}>
+              Inicio de sesión en construcción
             </h2>
-            <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-              {tab === 'login'
-                ? 'Accede con tu correo y contraseña para recuperar tu espacio.'
-                : 'Adaptaremos el saludo y tu estado de ánimo automáticamente a tu nombre.'}
+            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+              Estamos trabajando en el sistema de cuentas personales para sincronizar tus favoritos e historial entre dispositivos. Por ahora, entra directamente como <strong>Invitado</strong>.
             </p>
           </div>
 
-          <ErrorBanner mensaje={error} />
-
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: error ? 14 : 0 }}>
-            {tab === 'register' && (
-              <>
-                <div>
-                  <label htmlFor="auth-nombre" className="field-label">
-                    Tu nombre o apodo
-                  </label>
-                  <div className="input-with-icon">
-                    <User size={16} className="input-icon" />
-                    <input
-                      id="auth-nombre"
-                      type="text"
-                      className="input-field"
-                      placeholder="Ej. Saúl o Minerva"
-                      value={nombre}
-                      onChange={(e) => setNombre(e.target.value)}
-                      maxLength={28}
-                      required
-                    />
-                  </div>
-                  {nombre.trim() && (
-                    <div className="pill-tag" style={{ marginTop: 8 }}>
-                      <Sparkles size={12} color="#c084fc" />
-                      <span>
-                        Tratamiento: {generoPreview === 'M' ? 'Masculino' : 'Femenino'} · &ldquo;Hoy te sientes... {flexionarMood('Tranquila', generoPreview)}&rdquo; ({textoPorGenero(generoPreview, 'Bienvenida', 'Bienvenido')})
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                <div>
-                  <span className="field-label">Tratamiento gramatical</span>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-                    {[
-                      { id: 'auto', label: 'Automático' },
-                      { id: 'M', label: 'Masculino' },
-                      { id: 'F', label: 'Femenino' },
-                    ].map((opt) => (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setGeneroPreferido(opt.id)}
-                        className={generoPreferido === opt.id ? 'btn-primary' : 'btn-secondary'}
-                        style={{ padding: '7px 8px', fontSize: '0.78rem' }}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </>
-            )}
+          {/* Vista previa deshabilitada del próximo formulario */}
+          <div
+            style={{
+              padding: 16,
+              borderRadius: 16,
+              background: 'rgba(255, 255, 255, 0.025)',
+              border: '1px dashed rgba(168, 85, 247, 0.3)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 12,
+              opacity: 0.65,
+              marginBottom: 18,
+            }}
+            aria-disabled="true"
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+              <span>Vista previa del próximo acceso</span>
+              <span className="pill-tag" style={{ fontSize: '0.68rem', padding: '2px 8px' }}>
+                <Sparkles size={11} />
+                <span>Próximamente</span>
+              </span>
+            </div>
 
             <div>
-              <label htmlFor="auth-email" className="field-label">
+              <label htmlFor="preview-email" className="field-label">
                 Correo electrónico
               </label>
               <div className="input-with-icon">
                 <Mail size={16} className="input-icon" />
                 <input
-                  id="auth-email"
+                  id="preview-email"
                   type="email"
                   className="input-field"
-                  placeholder="tu@correo.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
+                  value="invitado@findmus.app"
+                  disabled
+                  readOnly
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="auth-password" className="field-label">
+              <label htmlFor="preview-pass" className="field-label">
                 Contraseña
               </label>
               <div className="input-with-icon">
                 <Lock size={16} className="input-icon" />
                 <input
-                  id="auth-password"
-                  type={showPassword ? 'text' : 'password'}
+                  id="preview-pass"
+                  type="password"
                   className="input-field"
-                  style={{ paddingRight: 42 }}
-                  placeholder={tab === 'login' ? 'Ingresa tu contraseña' : 'Mínimo 6 caracteres'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
+                  value="••••••••••"
+                  disabled
+                  readOnly
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-                  style={{
-                    position: 'absolute',
-                    right: 10,
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    color: 'var(--text-muted)',
-                    padding: 4,
-                  }}
-                >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
               </div>
             </div>
-
-            {tab === 'register' && (
-              <div>
-                <label htmlFor="auth-confirm-password" className="field-label">
-                  Confirmar contraseña
-                </label>
-                <div className="input-with-icon">
-                  <Lock size={16} className="input-icon" />
-                  <input
-                    id="auth-confirm-password"
-                    type={showPassword ? 'text' : 'password'}
-                    className="input-field"
-                    placeholder="Repite tu contraseña"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    required
-                  />
-                </div>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              className="btn-primary"
-              disabled={loading}
-              style={{ width: '100%', padding: '12px 18px', marginTop: 4 }}
-            >
-              <span>
-                {loading
-                  ? 'Procesando...'
-                  : tab === 'login'
-                  ? 'Entrar a FindMus'
-                  : 'Crear cuenta y entrar'}
-              </span>
-              <ArrowRight size={16} />
-            </button>
-          </form>
-
-          <div
-            style={{
-              marginTop: 18,
-              paddingTop: 16,
-              borderTop: '1px solid rgba(168, 85, 247, 0.16)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 10,
-              textAlign: 'center',
-            }}
-          >
-            <button
-              type="button"
-              className="btn-ghost"
-              style={{ width: '100%' }}
-              onClick={onContinueGuest}
-            >
-              Continuar como invitado sin cuenta
-            </button>
           </div>
+
+          <button
+            type="button"
+            className="btn-primary"
+            style={{ width: '100%', padding: '12px 18px' }}
+            onClick={onContinueGuest}
+          >
+            <ArrowLeft size={16} />
+            <span>Continuar como Invitado</span>
+          </button>
         </div>
       </div>
     </div>

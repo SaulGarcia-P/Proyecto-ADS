@@ -11,11 +11,7 @@ import {
   obtenerMuestraInicial,
   recomendarCancionLocal,
 } from '../src/services/mockCatalog.js';
-import {
-  flexionarMood,
-  inferirGeneroPorNombre,
-  textoPorGenero,
-} from '../src/utils/genderHelper.js';
+import { normalizarMoodMasculino } from '../src/utils/genderHelper.js';
 
 test('RF-01: El cuestionario contiene las 5 preguntas oficiales con letras válidas', () => {
   assert.equal(QUIZ_PREGUNTAS.length, 5);
@@ -31,7 +27,7 @@ test('RN102: GestorErrores reporta claramente las preguntas faltantes', () => {
   assert.match(msgMulti, /2, 5/);
 });
 
-test('RN109 y RN103: La tabla de conversión genera PerfilMusical y 1 canción principal atribuida (RFX-01)', () => {
+test('RN109 y RN103: La tabla de conversión genera PerfilMusical masculino y 1 canción principal atribuida', () => {
   const perfil = construirPerfilDesdeRespuestas({
     1: 'B',
     2: 'C',
@@ -40,7 +36,7 @@ test('RN109 y RN103: La tabla de conversión genera PerfilMusical y 1 canción p
     5: 'B',
   });
 
-  assert.equal(perfil.moodLabel, 'Festiva');
+  assert.equal(perfil.moodLabel, 'Festivo');
   assert.equal(perfil.eraRange, '1980-1989');
   assert.ok(perfil.novelFact > 0.8);
   assert.equal(perfil.etiquetas.length, 5);
@@ -68,23 +64,17 @@ test('RN104 y RN107: La playlist derivada usa la canción principal como semilla
 
 test('RN108: GestorErrores genera mensaje y soporte ante timeouts e insuficiencia de pistas', () => {
   const msgTimeout = crearMensajeFalloAPI({ code: 'TIMEOUT' });
-  assert.match(msgTimeout, /3 segundos/i);
+  assert.match(msgTimeout, /tardó demasiado/i);
 
   const msgInsuf = crearMensajeFalloAPI({ code: 'INSUFFICIENT_TRACKS' });
   assert.match(msgInsuf, /menos de 5 canciones/i);
 });
 
-test('Inferencia automática de género gramatical y flexión de mood en español', () => {
-  assert.equal(inferirGeneroPorNombre('Minerva'), 'F');
-  assert.equal(inferirGeneroPorNombre('Iokebed'), 'F');
-  assert.equal(inferirGeneroPorNombre('Saul'), 'M');
-  assert.equal(inferirGeneroPorNombre('Saúl García'), 'M');
-  assert.equal(inferirGeneroPorNombre('José Antonio'), 'M');
-
-  assert.equal(flexionarMood('Tranquila', 'M'), 'Tranquilo');
-  assert.equal(flexionarMood('Tranquila', 'F'), 'Tranquila');
-  assert.equal(flexionarMood('Melancólica', 'M'), 'Melancólico');
-  assert.equal(flexionarMood('Festiva', 'M'), 'Festivo');
-  assert.equal(flexionarMood('Rebelde', 'M'), 'Rebelde');
-  assert.equal(textoPorGenero('M', 'Bienvenida', 'Bienvenido'), 'Bienvenido');
+test('Normalización al género masculino para sesión única de Invitado', () => {
+  assert.equal(normalizarMoodMasculino('Tranquila'), 'Tranquilo');
+  assert.equal(normalizarMoodMasculino('Melancólica'), 'Melancólico');
+  assert.equal(normalizarMoodMasculino('Festiva'), 'Festivo');
+  assert.equal(normalizarMoodMasculino('Sofisticada'), 'Sofisticado');
+  assert.equal(normalizarMoodMasculino('Visionaria'), 'Visionario');
+  assert.equal(normalizarMoodMasculino('Rebelde'), 'Rebelde');
 });

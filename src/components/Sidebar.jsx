@@ -7,7 +7,6 @@ import {
   Home,
   ListMusic,
   LogIn,
-  LogOut,
   Settings,
   ArrowRight,
   X,
@@ -15,12 +14,10 @@ import {
 
 export default function Sidebar({
   activeRoute,
-  activeUser,
   onNavigate,
   onStartQuiz,
   onOpenConfig,
   onOpenLogin,
-  onLogout,
   favoritesCount,
   historyCount,
   hasPlaylist,
@@ -127,35 +124,22 @@ export default function Sidebar({
             </span>
           </button>
 
-          {activeUser ? (
-            <button
-              type="button"
-              className="sidebar-link"
-              onClick={() => {
-                onLogout();
-                onCloseMobile?.();
-              }}
-            >
-              <span className="sidebar-link-main">
-                <LogOut size={18} />
-                <span>Cerrar sesión</span>
-              </span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="sidebar-link"
-              onClick={() => {
-                onOpenLogin();
-                onCloseMobile?.();
-              }}
-            >
-              <span className="sidebar-link-main">
-                <LogIn size={18} />
-                <span>Iniciar sesión</span>
-              </span>
-            </button>
-          )}
+          <button
+            type="button"
+            className={`sidebar-link ${activeRoute === 'login' ? 'is-active' : ''}`}
+            onClick={() => {
+              onOpenLogin();
+              onCloseMobile?.();
+            }}
+          >
+            <span className="sidebar-link-main">
+              <LogIn size={18} />
+              <span>Iniciar sesión</span>
+            </span>
+            <span className="sidebar-badge" style={{ fontSize: '0.66rem' }}>
+              Pronto
+            </span>
+          </button>
         </div>
       </div>
     </aside>

@@ -37,33 +37,31 @@ Proyecto_ADS/
     │   └── layout.css                 # Grid principal (Sidebar + Hero + Main + Barra Reproductor)
     ├── utils/
     │   ├── coverArt.js                # Generador de portadas SVG sin dependencias y formato de tiempo
-    │   ├── audioPreview.js            # Motor Web Audio API ambiental para vista previa sin backend (RN105)
-    │   └── genderHelper.js            # Inferencia automática de género por nombre y flexión gramatical
+    │   ├── audioPreview.js            # Motor Web Audio API ambiental como respaldo cuando no hay iframe embebido
+    │   └── genderHelper.js            # Normalización de estados de ánimo en género masculino para Invitado
     ├── domain/                        # Lógica de presentación pura y reglas de negocio del cliente
     │   ├── quizData.js                # Preguntas y opciones oficiales de RF-01 (5 preguntas)
     │   ├── seedMapper.js              # Conversión única de respuestas a EtiquetaSemilla y PerfilMusical (RN109)
     │   ├── errorHandler.js            # GestorErrores: mensajes claros para RN102, RN104 y RN108
-    │   └── visitorSession.js          # Generador de visitanteId anónimo (RN101) y limpieza efímera del quiz (RN106)
+    │   └── visitorSession.js          # Sesión única de Invitado, visitanteId anónimo y limpieza efímera del quiz
     ├── services/
     │   ├── ApiClient.js               # Cliente REST (sección 15.5) con timeout, reintento y fallback automático
-    │   ├── authService.js             # Gestión de inicio de sesión, registro y sesión local
     │   └── mockCatalog.js             # Catálogo musical realista + algoritmo de afinidad/novedad para modo sin backend
     ├── components/
-    │   ├── Sidebar.jsx                # Navegación lateral (Inicio, Descubrir, Historial, Favoritos, CTA Quiz, Config, Sesión)
-    │   ├── HeroHeader.jsx             # Cabecera dinámica con audífonos neón, ondas animadas y mood adaptado por género
-    │   ├── ReproductorEmbed.jsx       # Reproductor embebido Spotify iframe + preview Web Audio/simulado (RN105, HU-04)
-    │   ├── PlayerBar.jsx              # Barra reproductor inferior persistente (controles, progreso, volumen, cola)
+    │   ├── Sidebar.jsx                # Navegación lateral (Inicio, Descubrir, Historial, Favoritos, CTA Quiz, Config, Login)
+    │   ├── HeroHeader.jsx             # Cabecera dinámica para Invitado con audífonos neón, ondas animadas y mood masculino
+    │   ├── ReproductorEmbed.jsx       # Reproductor embebido oficial YouTube/Spotify con controles propios
     │   ├── SimilarPlaylistPanel.jsx   # Panel lateral derecho "Playlist similar" (RF-03, RN104)
-    │   ├── TrackListRow.jsx           # Fila reutilizable con atribución RFX-01 para Playlist, Historial y Favoritos
-    │   ├── ErrorBanner.jsx            # Alerta resiliente con acción "Reintentar" (RN108) o guía de pregunta faltante (RN102)
-    │   └── ConfigModal.jsx            # Configuración ligera (perfil, género automático, modo API y simuladores de prueba)
+    │   ├── TrackListRow.jsx           # Fila reutilizable con atribución para Playlist, Historial y Favoritos
+    │   ├── ErrorBanner.jsx            # Alerta resiliente con acción "Reintentar" o guía de pregunta faltante
+    │   └── ConfigModal.jsx            # Configuración ligera (nombre de invitado, modo API y simuladores de prueba)
     └── pages/
-        ├── LoginPage.jsx              # Inicio de sesión, registro con vista previa de género y acceso como invitado
+        ├── LoginPage.jsx              # Vista informativa de inicio de sesión en construcción con acceso como Invitado
         ├── QuizPage.jsx               # HU-01 / RF-01 / RN102: cuestionario interactivo de 5 preguntas (< 2 min)
-        ├── ResultadoPage.jsx          # HU-02 / HU-05 / RF-02 / RFX-01: canción única, atribución y acciones
+        ├── ResultadoPage.jsx          # HU-02 / HU-05 / RF-02 / RFX-01: canción única, atribución y reproductor embebido
         ├── PlaylistPage.jsx           # HU-03 / RF-03 / RN104 / RN107: playlist expandida o histórica
-        ├── HistorialPage.jsx          # RF-05 / RN106: historial de metadatos y generación de playlist histórica
-        └── FavoritosPage.jsx          # Mejora sobre el diseño visual: colección de temas marcados en sesión
+        ├── HistorialPage.jsx          # RF-05: historial con reproductor embebido y generación de playlist histórica
+        └── FavoritosPage.jsx          # Colección de temas marcados en sesión con reproductor embebido integrado
 ```
 
 ---

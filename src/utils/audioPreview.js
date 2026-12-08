@@ -1,6 +1,8 @@
+import { normalizarMoodMasculino } from './genderHelper.js';
+
 /**
  * Motor ligero de audio Web Audio API para generar una atmósfera ambiental sutil durante las muestras
- * en modo demostración cuando no hay una URL de previsualización externa (RN105 / HU-04).
+ * en modo demostración cuando no hay una URL de previsualización externa.
  */
 class AmbientPreviewEngine {
   constructor() {
@@ -23,7 +25,7 @@ class AmbientPreviewEngine {
     return this.ctx;
   }
 
-  start(mood = 'Tranquila', volume = 0.2) {
+  start(mood = 'Tranquilo', volume = 0.2) {
     const ctx = this._ensureContext();
     if (!ctx || !this.gainNode) return;
     if (ctx.state === 'suspended') {
@@ -32,15 +34,16 @@ class AmbientPreviewEngine {
     this.stop();
 
     const chordsByMood = {
-      Tranquila: [220, 261.63, 329.63, 392], // Am7
-      Melancólica: [196, 233.08, 293.66, 349.23], // Gm7
-      Festiva: [261.63, 329.63, 392, 493.88], // Cmaj7
+      Tranquilo: [220, 261.63, 329.63, 392], // Am7
+      Melancólico: [196, 233.08, 293.66, 349.23], // Gm7
+      Festivo: [261.63, 329.63, 392, 493.88], // Cmaj7
       Rebelde: [164.81, 246.94, 329.63], // E5
-      Sofisticada: [246.94, 293.66, 369.99, 440], // Bm7
-      Visionaria: [233.08, 293.66, 349.23, 466.16], // Bbmaj7
+      Sofisticado: [246.94, 293.66, 369.99, 440], // Bm7
+      Visionario: [233.08, 293.66, 349.23, 466.16], // Bbmaj7
     };
 
-    const freqs = chordsByMood[mood] || chordsByMood.Tranquila;
+    const moodKey = normalizarMoodMasculino(mood);
+    const freqs = chordsByMood[moodKey] || chordsByMood.Tranquilo;
     const now = ctx.currentTime;
 
     this.oscillators = freqs.map((freq, idx) => {

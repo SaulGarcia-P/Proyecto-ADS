@@ -13,14 +13,14 @@ import {
 import ErrorBanner from '../components/ErrorBanner';
 import ReproductorEmbed from '../components/ReproductorEmbed';
 import SimilarPlaylistPanel from '../components/SimilarPlaylistPanel';
-import { flexionarMood } from '../utils/genderHelper';
+import { normalizarMoodMasculino } from '../utils/genderHelper';
 
 /**
- * Vista de resultado principal: muestra la canción recomendada, atribución y acciones.
+ * Vista de resultado principal: muestra la canción recomendada, atribución y reproductor embebido.
  */
 export default function ResultadoPage({
   cancion,
-  genero,
+  mainTrackId,
   similarPreview,
   isPersonalized,
   currentTrackId,
@@ -32,6 +32,7 @@ export default function ResultadoPage({
   error,
   onTogglePlay,
   onSelectTrack,
+  onReturnToMainTrack,
   onToggleFavorite,
   onExpandPlaylist,
   onRepeatQuiz,
@@ -40,6 +41,7 @@ export default function ResultadoPage({
   if (!cancion) return null;
 
   const isMainPlaying = currentTrackId === cancion.trackId && isPlaying;
+  const isViewingSeedTrack = !mainTrackId || cancion.trackId === mainTrackId;
 
   return (
     <section className="animate-in" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -88,11 +90,21 @@ export default function ResultadoPage({
             <div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
                 <span className="pill-tag">
-                  Recomendación principal
+                  {isViewingSeedTrack ? 'Recomendación principal' : 'Canción seleccionada'}
                 </span>
                 <span className="pill-tag">
-                  Fuente: {cancion.provOrig || 'Spotify'}
+                  Fuente: {cancion.provOrig || 'YouTube'}
                 </span>
+                {!isViewingSeedTrack && onReturnToMainTrack && (
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    style={{ padding: '2px 10px', fontSize: '0.75rem' }}
+                    onClick={onReturnToMainTrack}
+                  >
+                    Volver a recomendación principal
+                  </button>
+                )}
               </div>
 
               <h2 className="track-title-lg">{cancion.titulo}</h2>
@@ -113,7 +125,7 @@ export default function ResultadoPage({
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
                   {cancion.etiquetasSemilla.map((tag) => (
                     <span key={`${tag.categoria}-${tag.valor}`} className="pill-tag" style={{ fontSize: '0.72rem' }}>
-                      {tag.categoria}: {tag.categoria === 'mood' ? flexionarMood(tag.valor, genero) : tag.valor}
+                      {tag.categoria}: {tag.categoria === 'mood' ? normalizarMoodMasculino(tag.valor) : tag.valor}
                     </span>
                   ))}
                 </div>
@@ -159,7 +171,7 @@ export default function ResultadoPage({
 
                 <button type="button" className="btn-ghost" onClick={onToggleEmbed}>
                   <Radio size={15} />
-                  <span>{showEmbed ? 'Ocultar embed' : 'Widget Embed'}</span>
+                  <span>{showEmbed ? 'Ocultar reproductor' : 'Mostrar reproductor'}</span>
                 </button>
 
                 <button type="button" className="btn-ghost" onClick={onRepeatQuiz}>

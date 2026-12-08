@@ -1,11 +1,12 @@
 import React from 'react';
 import { History, ListMusic, RefreshCw, Sparkles } from 'lucide-react';
 import ErrorBanner from '../components/ErrorBanner';
+import ReproductorEmbed from '../components/ReproductorEmbed';
 import TrackListRow from '../components/TrackListRow';
 
 /**
- * HistorialPage (Sección 14.5, RF-05, RN106).
- * Recupera únicamente metadatos de canciones recomendadas, sin almacenar respuestas del quiz.
+ * HistorialPage: recupera metadatos de canciones recomendadas y permite reproducirlas
+ * directamente desde el reproductor embebido o generar una playlist histórica.
  */
 export default function HistorialPage({
   registros,
@@ -13,6 +14,7 @@ export default function HistorialPage({
   error,
   currentCancion,
   isPlaying,
+  progresoSeg,
   favoriteIds,
   onRefresh,
   onGenerateHistoricalPlaylist,
@@ -31,6 +33,11 @@ export default function HistorialPage({
       return '';
     }
   };
+
+  const cancionActiva =
+    registros.find((reg) => reg.trackId === currentCancion?.trackId) || registros[0] || null;
+  const reproductorActivo =
+    Boolean(isPlaying && cancionActiva && currentCancion?.trackId === cancionActiva.trackId);
 
   return (
     <section className="animate-in" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -54,7 +61,7 @@ export default function HistorialPage({
             Historial de recomendaciones
           </h2>
           <p style={{ margin: '6px 0 0', fontSize: '0.86rem', color: 'var(--text-muted)' }}>
-            Aquí se guardan únicamente las canciones descubiertas para que puedas escucharlas de nuevo o armar una playlist histórica.
+            Aquí se guardan únicamente las canciones descubiertas para que puedas reproducirlas aquí mismo o armar una playlist histórica.
           </p>
         </div>
 
@@ -82,6 +89,15 @@ export default function HistorialPage({
       </div>
 
       <ErrorBanner mensaje={error} onRetry={onRefresh} />
+
+      {cancionActiva && (
+        <ReproductorEmbed
+          cancion={cancionActiva}
+          isPlaying={reproductorActivo}
+          onTogglePlay={() => onPlayTrack(cancionActiva)}
+          progresoSeg={progresoSeg}
+        />
+      )}
 
       {registros.length > 0 ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

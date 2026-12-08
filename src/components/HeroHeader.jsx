@@ -2,33 +2,26 @@ import React from 'react';
 import {
   Heart,
   LogIn,
-  LogOut,
   RotateCcw,
   Sparkles,
   Wifi,
   WifiOff,
 } from 'lucide-react';
-import { flexionarMood, textoPorGenero } from '../utils/genderHelper';
+import { normalizarMoodMasculino } from '../utils/genderHelper';
 
 export default function HeroHeader({
   visitorName,
-  genero,
-  activeUser,
   moodLabel,
   apiSource,
   isPersonalized,
   onStartQuiz,
   onOpenConfig,
   onOpenLogin,
-  onLogout,
 }) {
-  const initial = (visitorName || 'M').trim().charAt(0).toUpperCase();
-  const moodFlexionado = flexionarMood(moodLabel || 'Tranquila', genero);
-  const badgeTexto = isPersonalized
-    ? 'Perfil musical listo'
-    : activeUser
-    ? textoPorGenero(genero, 'Bienvenida de nuevo', 'Bienvenido de nuevo')
-    : textoPorGenero(genero, 'Modo invitada', 'Modo invitado');
+  const nombreActivo = visitorName || 'Invitado';
+  const initial = nombreActivo.trim().charAt(0).toUpperCase();
+  const moodMasculino = normalizarMoodMasculino(moodLabel || 'Tranquilo');
+  const badgeTexto = isPersonalized ? 'Perfil musical listo' : 'Bienvenido · Invitado';
 
   return (
     <header className="hero-header">
@@ -151,14 +144,14 @@ export default function HeroHeader({
 
         <div>
           <div className="hero-greeting">
-            <span>Hola {visitorName}</span>
+            <span>Hola {nombreActivo}</span>
             <Heart size={16} color="#c084fc" />
             <span className="pill-tag" style={{ fontSize: '0.7rem', padding: '2px 9px' }}>
               {badgeTexto}
             </span>
           </div>
           <h1 className="hero-subtitle">Hoy te sientes...</h1>
-          <span className="hero-mood-word">{moodFlexionado}</span>
+          <span className="hero-mood-word">{moodMasculino}</span>
         </div>
       </div>
 
@@ -167,15 +160,10 @@ export default function HeroHeader({
           type="button"
           className="visitor-chip"
           onClick={onOpenConfig}
-          title="Configuración de perfil y género"
+          title="Configuración de sesión y conexión"
         >
           <span className="visitor-avatar">{initial}</span>
-          <span>
-            {visitorName} ·{' '}
-            {activeUser
-              ? textoPorGenero(genero, 'Conectada', 'Conectado')
-              : textoPorGenero(genero, 'Invitada', 'Invitado')}
-          </span>
+          <span>{nombreActivo} · Sesión de invitado</span>
           {apiSource === 'api' ? (
             <Wifi size={14} color="#34d399" />
           ) : (
@@ -184,27 +172,15 @@ export default function HeroHeader({
         </button>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          {activeUser ? (
-            <button
-              type="button"
-              className="btn-ghost"
-              onClick={onLogout}
-              title="Cerrar sesión actual"
-            >
-              <LogOut size={15} />
-              <span>Cerrar sesión</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="btn-ghost"
-              onClick={onOpenLogin}
-              title="Iniciar sesión o crear cuenta"
-            >
-              <LogIn size={15} />
-              <span>Iniciar sesión</span>
-            </button>
-          )}
+          <button
+            type="button"
+            className="btn-ghost"
+            onClick={onOpenLogin}
+            title="Ver estado del módulo de inicio de sesión"
+          >
+            <LogIn size={15} />
+            <span>Iniciar sesión</span>
+          </button>
 
           <button type="button" className="btn-secondary" onClick={onStartQuiz}>
             {isPersonalized ? <RotateCcw size={15} /> : <Sparkles size={15} />}

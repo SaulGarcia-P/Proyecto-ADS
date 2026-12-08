@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -31,6 +31,23 @@ export default function QuizPage({
   const [faltantes, setFaltantes] = useState([]);
   const [validationMsg, setValidationMsg] = useState(null);
   const [quizId] = useState(() => generarUuidV4());
+  const autoAdvanceTimerRef = useRef(null);
+
+  const irAPregunta = (destino) => {
+    if (autoAdvanceTimerRef.current) {
+      clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+    setPreguntaActual(destino);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (autoAdvanceTimerRef.current) {
+        clearTimeout(autoAdvanceTimerRef.current);
+      }
+    };
+  }, []);
 
   const totalPreguntas = preguntas.length;
   const activeQuestion = useMemo(
@@ -54,7 +71,11 @@ export default function QuizPage({
     });
 
     if (numero < totalPreguntas) {
-      setTimeout(() => {
+      if (autoAdvanceTimerRef.current) {
+        clearTimeout(autoAdvanceTimerRef.current);
+      }
+      autoAdvanceTimerRef.current = setTimeout(() => {
+        autoAdvanceTimerRef.current = null;
         setPreguntaActual((curr) => (curr === numero ? numero + 1 : curr));
       }, 210);
     }
@@ -68,7 +89,7 @@ export default function QuizPage({
     setFaltantes(missingNums);
     if (missingNums.length > 0) {
       setValidationMsg(crearMensajePreguntaFaltante(missingNums));
-      setPreguntaActual(missingNums[0]);
+      irAPregunta(missingNums[0]);
       return false;
     }
 
@@ -97,7 +118,7 @@ export default function QuizPage({
     onResetRespuestas();
     setFaltantes([]);
     setValidationMsg(null);
-    setPreguntaActual(1);
+    irAPregunta(1);
     onClearApiError?.();
   };
 
@@ -152,7 +173,7 @@ export default function QuizPage({
               className={`quiz-step-pill ${isCurrent ? 'is-current' : ''} ${
                 isAnswered ? 'is-answered' : ''
               } ${isMissing ? 'is-missing' : ''}`}
-              onClick={() => setPreguntaActual(q.numero)}
+              onClick={() => irAPregunta(q.numero)}
             >
               <div
                 style={{
@@ -241,7 +262,7 @@ export default function QuizPage({
             type="button"
             className="btn-secondary"
             disabled={preguntaActual <= 1 || loading}
-            onClick={() => setPreguntaActual((p) => Math.max(1, p - 1))}
+            onClick={() => irAPregunta(Math.max(1, preguntaActual - 1))}
           >
             <ArrowLeft size={16} />
             <span>Anterior</span>
@@ -253,7 +274,7 @@ export default function QuizPage({
                 type="button"
                 className="btn-secondary"
                 disabled={loading}
-                onClick={() => setPreguntaActual((p) => Math.min(totalPreguntas, p + 1))}
+                onClick={() => irAPregunta(Math.min(totalPreguntas, preguntaActual + 1))}
               >
                 <span>Siguiente</span>
                 <ArrowRight size={16} />

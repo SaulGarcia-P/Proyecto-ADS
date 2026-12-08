@@ -6,26 +6,16 @@ import {
   cargarFavoritosLocales,
   guardarFavoritosLocales,
   guardarNombreVisitante,
-  guardarPreferenciaGenero,
+  limpiarSesionesLegacy,
   obtenerNombreVisitante,
-  obtenerPreferenciaGenero,
 } from './domain/visitorSession';
 import { apiClient } from './services/ApiClient';
-import {
-  cerrarSesionLocal,
-  guardarSesionActiva,
-  iniciarSesionDemoPorNombre,
-  iniciarSesionLocal,
-  obtenerSesionActiva,
-  registrarUsuarioLocal,
-} from './services/authService';
 import { obtenerMuestraInicial } from './services/mockCatalog';
 import { ambientPreview } from './utils/audioPreview';
-import { inferirGeneroPorNombre } from './utils/genderHelper';
+import { normalizarMoodMasculino } from './utils/genderHelper';
 
 import Sidebar from './components/Sidebar';
 import HeroHeader from './components/HeroHeader';
-import PlayerBar from './components/PlayerBar';
 import ConfigModal from './components/ConfigModal';
 
 import LoginPage from './pages/LoginPage';
@@ -37,29 +27,19 @@ import FavoritosPage from './pages/FavoritosPage';
 
 /**
  * App — Componente raíz de presentación FindMus.
- * Coordina autenticación/modo invitado, género gramatical automático, quiz, recomendaciones y reproductor.
+ * Opera con sesión única de Invitado, integración con backend y reproductor embebido en cada vista.
  */
 export default function App() {
   const muestraInicial = useMemo(() => obtenerMuestraInicial(), []);
 
-  const [activeUser, setActiveUser] = useState(() => obtenerSesionActiva());
-  const [showLogin, setShowLogin] = useState(() => !obtenerSesionActiva());
+  const [showLogin, setShowLogin] = useState(false);
   const [route, setRoute] = useState('inicio');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [visitorName, setVisitorName] = useState(() => {
-    const user = obtenerSesionActiva();
-    return user?.nombre || obtenerNombreVisitante();
+    limpiarSesionesLegacy();
+    return obtenerNombreVisitante();
   });
-  const [generoPreferido, setGeneroPreferido] = useState(() => {
-    const user = obtenerSesionActiva();
-    return user?.generoPreferido || obtenerPreferenciaGenero();
-  });
-
-  const genero = useMemo(
-    () => inferirGeneroPorNombre(visitorName, generoPreferido),
-    [visitorName, generoPreferido]
-  );
 
   const [configOpen, setConfigOpen] = useState(false);
   const [apiMode, setApiMode] = useState(() => apiClient.mode);
@@ -78,7 +58,7 @@ export default function App() {
   const [resultado, setResultado] = useState({
     cancion: muestraInicial.cancion,
     similarPreview: muestraInicial.playlistPreview,
-    moodLabel: muestraInicial.moodLabel,
+    moodLabel: normalizarMoodMasculino(muestraInicial.moodLabel),
     isPersonalized: false,
   });
 
@@ -93,26 +73,16 @@ export default function App() {
   const [historialError, setHistorialError] = useState(null);
   const [favoritos, setFavoritos] = useState(() => cargarFavoritosLocales());
 
-  // Reproductor continuo
+  // Estado de reproducción para reproductor embebido / vista previa fallback
   const [currentTrack, setCurrentTrack] = useState(muestraInicial.cancion);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [progresoSeg, setProgresoSeg] = useState(84);
-  const [volume, setVolume] = useState(0.5);
-  const [shuffle, setShuffle] = useState(false);
-  const [repeat, setRepeat] = useState(false);
-  const [showEmbed, setShowEmbed] = useState(false);
+  const [progresoSeg, setProgresoSeg] = useState(0);
+  const [showEmbed, setShowEmbed] = useState(true);
 
   const favoriteIds = useMemo(
     () => new Set(favoritos.map((item) => item.trackId)),
     [favoritos]
   );
-
-  const activeQueue = useMemo(() => {
-    if (playlistActiva?.canciones?.length > 0) {
-      return playlistActiva.canciones;
-    }
-    return [resultado.cancion, ...resultado.similarPreview].filter(Boolean);
-  }, [playlistActiva, resultado]);
 
   const cargarHistorial = useCallback(async () => {
     setHistorialLoading(true);
@@ -142,105 +112,39 @@ export default function App() {
     cargarHistorial();
   }, [cargarHistorial]);
 
-  // Sincronización de audio ambiental y barra de tiempo
+  // Audio ambiental únicamente cuando la pista no tiene iframe embebido real
   useEffect(() => {
-    if (!isPlaying || !currentTrack) {
+    if (!isPlaying || !currentTrack || currentTrack.embedUrl) {
       ambientPreview.stop();
       return;
     }
 
-    if (currentTrack.embedUrl) {
-      ambientPreview.stop();
-      setShowEmbed(true);
-    } else {
-      ambientPreview.start(currentTrack.mood || resultado.moodLabel, volume);
-    }
+    ambientPreview.start(currentTrack.mood || resultado.moodLabel, 0.45);
     const interval = setInterval(() => {
-      setProgresoSeg((prev) => {
-        const dur = currentTrack.duracionSeg || 195;
-        if (prev + 1 >= dur) {
-          return repeat ? 0 : dur;
-        }
-        return prev + 1;
-      });
+      setProgresoSeg((prev) => (prev + 1 >= 30 ? 0 : prev + 1));
     }, 1000);
 
     return () => {
       clearInterval(interval);
       ambientPreview.stop();
     };
-  }, [isPlaying, currentTrack, repeat, resultado.moodLabel]);
-
-  useEffect(() => {
-    ambientPreview.setVolume(volume);
-  }, [volume]);
+  }, [isPlaying, currentTrack, resultado.moodLabel]);
 
   const enrutar = (destino) => {
+    setShowLogin(false);
     setRoute(destino);
     if (destino === 'historial') {
       cargarHistorial();
     }
   };
 
-  const aplicarPerfilAutenticado = (usuario) => {
-    if (!usuario) return;
-    setActiveUser(usuario);
-    setVisitorName(guardarNombreVisitante(usuario.nombre));
-    setGeneroPreferido(guardarPreferenciaGenero(usuario.generoPreferido || 'auto'));
-    setShowLogin(false);
-    enrutar('inicio');
-  };
-
-  const handleLogin = async ({ email, password }) => {
-    const usuario = await iniciarSesionLocal({ email, password });
-    aplicarPerfilAutenticado(usuario);
-  };
-
-  const handleRegister = async ({ nombre, email, password, generoPreferido: pref }) => {
-    const usuario = await registrarUsuarioLocal({
-      nombre,
-      email,
-      password,
-      generoPreferido: pref,
-    });
-    aplicarPerfilAutenticado(usuario);
-  };
-
-  const handleDemoLogin = (nombreDemo) => {
-    const usuario = iniciarSesionDemoPorNombre(nombreDemo);
-    aplicarPerfilAutenticado(usuario);
-  };
-
-  const handleContinueGuest = () => {
-    setShowLogin(false);
-    enrutar('inicio');
-  };
-
-  const handleLogout = () => {
-    cerrarSesionLocal();
-    setActiveUser(null);
-    setIsPlaying(false);
-    setShowLogin(true);
-  };
-
-  const handleSaveProfile = ({ nombre, generoPreferido: pref }) => {
-    const limpio = guardarNombreVisitante(nombre);
-    const prefGuardada = guardarPreferenciaGenero(pref);
-    setVisitorName(limpio);
-    setGeneroPreferido(prefGuardada);
-
-    if (activeUser) {
-      const actualizado = guardarSesionActiva({
-        ...activeUser,
-        nombre: limpio,
-        generoPreferido: prefGuardada,
-      });
-      setActiveUser(actualizado);
-    }
+  const handleSaveProfile = ({ nombre }) => {
+    setVisitorName(guardarNombreVisitante(nombre));
     setConfigOpen(false);
   };
 
   const reiniciarQuiz = () => {
+    setShowLogin(false);
     setRespuestas({});
     setQuizError(null);
     setPlaylistError(null);
@@ -264,7 +168,7 @@ export default function App() {
 
       const cancion = data.cancion;
       const similar = data.playlistPreview || [];
-      const mood = data.moodLabel || payload.perfilSemilla.moodLabel;
+      const mood = normalizarMoodMasculino(data.moodLabel || payload.perfilSemilla.moodLabel);
 
       setResultado({
         cancion,
@@ -276,6 +180,7 @@ export default function App() {
       setCurrentTrack(cancion);
       setProgresoSeg(0);
       setIsPlaying(true);
+      setShowEmbed(true);
       await cargarHistorial();
       enrutar('inicio');
     } catch (err) {
@@ -332,27 +237,7 @@ export default function App() {
     setCurrentTrack(track);
     setProgresoSeg(0);
     setIsPlaying(true);
-    if (track.embedUrl) {
-      setShowEmbed(true);
-    }
-  };
-
-  const handlePrevNext = (direction) => {
-    if (activeQueue.length === 0) return;
-    const idx = activeQueue.findIndex((t) => t.trackId === currentTrack?.trackId);
-    let nextIdx;
-
-    if (shuffle && activeQueue.length > 1) {
-      do {
-        nextIdx = Math.floor(Math.random() * activeQueue.length);
-      } while (nextIdx === idx);
-    } else {
-      nextIdx = (idx + direction + activeQueue.length) % activeQueue.length;
-    }
-
-    setCurrentTrack(activeQueue[nextIdx]);
-    setProgresoSeg(0);
-    setIsPlaying(true);
+    setShowEmbed(true);
   };
 
   const handleToggleFavorite = (track) => {
@@ -381,26 +266,19 @@ export default function App() {
   };
 
   if (showLogin) {
-    return (
-      <LoginPage
-        onLogin={handleLogin}
-        onRegister={handleRegister}
-        onDemoLogin={handleDemoLogin}
-        onContinueGuest={handleContinueGuest}
-      />
-    );
+    return <LoginPage onContinueGuest={() => setShowLogin(false)} />;
   }
+
+  const featuredTrack = currentTrack || resultado.cancion;
 
   return (
     <div className="app-shell">
       <Sidebar
         activeRoute={route}
-        activeUser={activeUser}
         onNavigate={enrutar}
         onStartQuiz={reiniciarQuiz}
         onOpenConfig={() => setConfigOpen(true)}
         onOpenLogin={() => setShowLogin(true)}
-        onLogout={handleLogout}
         favoritesCount={favoritos.length}
         historyCount={historial.length}
         hasPlaylist={Boolean(playlistActiva)}
@@ -433,32 +311,33 @@ export default function App() {
         <main className="main-stage">
           <HeroHeader
             visitorName={visitorName}
-            genero={genero}
-            activeUser={activeUser}
             moodLabel={resultado.moodLabel}
             apiSource={apiClient.lastServedSource}
             isPersonalized={resultado.isPersonalized}
             onStartQuiz={reiniciarQuiz}
             onOpenConfig={() => setConfigOpen(true)}
             onOpenLogin={() => setShowLogin(true)}
-            onLogout={handleLogout}
           />
 
           {route === 'inicio' && (
             <ResultadoPage
-              cancion={currentTrack || resultado.cancion}
-              genero={genero}
+              cancion={featuredTrack}
+              mainTrackId={resultado.cancion?.trackId}
               similarPreview={resultado.similarPreview}
               isPersonalized={resultado.isPersonalized}
               currentTrackId={currentTrack?.trackId}
               isPlaying={isPlaying}
               progresoSeg={progresoSeg}
-              isFavorite={favoriteIds.has(resultado.cancion?.trackId)}
+              isFavorite={favoriteIds.has(featuredTrack?.trackId)}
               showEmbed={showEmbed}
               loadingPlaylist={playlistLoading}
               error={playlistError}
               onTogglePlay={handlePlayTrack}
               onSelectTrack={handlePlayTrack}
+              onReturnToMainTrack={() => {
+                setCurrentTrack(resultado.cancion);
+                setIsPlaying(false);
+              }}
               onToggleFavorite={handleToggleFavorite}
               onExpandPlaylist={handleExpandPlaylist}
               onRepeatQuiz={reiniciarQuiz}
@@ -502,6 +381,7 @@ export default function App() {
               error={historialError}
               currentCancion={currentTrack}
               isPlaying={isPlaying}
+              progresoSeg={progresoSeg}
               favoriteIds={favoriteIds}
               onRefresh={cargarHistorial}
               onGenerateHistoricalPlaylist={handleGenerateHistoricalPlaylist}
@@ -516,6 +396,7 @@ export default function App() {
               favoritos={favoritos}
               currentCancion={currentTrack}
               isPlaying={isPlaying}
+              progresoSeg={progresoSeg}
               favoriteIds={favoriteIds}
               onPlayTrack={handlePlayTrack}
               onToggleFavorite={handleToggleFavorite}
@@ -525,40 +406,10 @@ export default function App() {
         </main>
       </div>
 
-      <PlayerBar
-        cancion={currentTrack}
-        isPlaying={isPlaying}
-        progresoSeg={progresoSeg}
-        volume={volume}
-        shuffle={shuffle}
-        repeat={repeat}
-        isFavorite={favoriteIds.has(currentTrack?.trackId)}
-        onTogglePlay={() => setIsPlaying((p) => !p)}
-        onSeek={setProgresoSeg}
-        onVolumeChange={setVolume}
-        onPrev={() => handlePrevNext(-1)}
-        onNext={() => handlePrevNext(1)}
-        onToggleShuffle={() => setShuffle((s) => !s)}
-        onToggleRepeat={() => setRepeat((r) => !r)}
-        onToggleFavorite={handleToggleFavorite}
-        onOpenPlaylist={() => {
-          if (playlistActiva) {
-            enrutar('playlist');
-          } else {
-            handleExpandPlaylist();
-          }
-        }}
-        onToggleEmbedDrawer={() => {
-          setShowEmbed((v) => !v);
-          enrutar('inicio');
-        }}
-      />
-
       <ConfigModal
         open={configOpen}
         onClose={() => setConfigOpen(false)}
         visitorName={visitorName}
-        generoPreferido={generoPreferido}
         onSaveProfile={handleSaveProfile}
         apiMode={apiMode}
         onChangeApiMode={handleChangeApiMode}

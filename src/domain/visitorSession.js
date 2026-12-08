@@ -1,13 +1,27 @@
 /**
- * Gestión de sesión anónima del visitante (RN101, Supuesto 14.7) y estado efímero del quiz (RN106).
- * Las respuestas del quiz nunca se escriben en localStorage ni bases persistentes.
+ * Gestión de la sesión única de Invitado y almacenamiento local de historial/favoritos.
+ * Las respuestas del quiz viven únicamente en memoria durante la sesión actual.
  */
 
 const VISITOR_ID_KEY = 'findmus_visitante_id';
 const VISITOR_NAME_KEY = 'findmus_visitante_nombre';
-const VISITOR_GENDER_KEY = 'findmus_visitante_genero';
 const FAVORITES_KEY = 'findmus_favoritos_locales';
 const HISTORY_FALLBACK_KEY = 'findmus_historial_local';
+
+// Limpia posibles restos de sesiones previas (p. ej. perfiles anteriores)
+export function limpiarSesionesLegacy() {
+  try {
+    localStorage.removeItem('findmus_usuarios_locales');
+    localStorage.removeItem('findmus_sesion_activa');
+    localStorage.removeItem('findmus_visitante_genero');
+    const savedName = localStorage.getItem(VISITOR_NAME_KEY);
+    if (savedName === 'Minerva' || savedName === 'Saúl' || savedName === 'Saul') {
+      localStorage.removeItem(VISITOR_NAME_KEY);
+    }
+  } catch {
+    // Ignorar errores de almacenamiento
+  }
+}
 
 export function generarUuidV4() {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -30,26 +44,21 @@ export function obtenerVisitanteId() {
 }
 
 export function obtenerNombreVisitante() {
-  return localStorage.getItem(VISITOR_NAME_KEY) || 'Minerva';
+  const guardado = localStorage.getItem(VISITOR_NAME_KEY);
+  if (!guardado || guardado === 'Minerva' || guardado === 'Saúl' || guardado === 'Saul') {
+    return 'Invitado';
+  }
+  return guardado;
 }
 
 export function guardarNombreVisitante(nombre) {
   const limpio = (nombre || '').trim();
   if (!limpio) {
     localStorage.removeItem(VISITOR_NAME_KEY);
-    return 'Minerva';
+    return 'Invitado';
   }
   localStorage.setItem(VISITOR_NAME_KEY, limpio.slice(0, 28));
   return limpio.slice(0, 28);
-}
-
-export function obtenerPreferenciaGenero() {
-  return localStorage.getItem(VISITOR_GENDER_KEY) || 'auto';
-}
-
-export function guardarPreferenciaGenero(pref = 'auto') {
-  localStorage.setItem(VISITOR_GENDER_KEY, pref);
-  return pref;
 }
 
 export function cargarFavoritosLocales() {
