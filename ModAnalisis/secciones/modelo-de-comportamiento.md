@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](especificacion-de-requerimientos.md) · [Siguiente ➡️](algoritmos.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](especificacion-de-requerimientos.md) · [Siguiente ➡️](algoritmos.md)
 
 # Modelo de comportamiento
 
@@ -113,4 +113,4 @@ En conclusión, el Modelo de Comportamiento permite comprender cómo se desarrol
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](especificacion-de-requerimientos.md) · [Siguiente ➡️](algoritmos.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](especificacion-de-requerimientos.md) · [Siguiente ➡️](algoritmos.md)

@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](definicion-de-componentes-de-software.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](definicion-de-componentes-de-software.md)
 
 # Modelo de despliegue
 
@@ -48,4 +48,4 @@ El documento base no fija un proveedor de alojamiento, por lo que el modelo usa 
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](definicion-de-componentes-de-software.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](definicion-de-componentes-de-software.md)

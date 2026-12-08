@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](definicion-del-estilo-arquitectonico.md) · [Siguiente ➡️](modelo-de-robustez.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](definicion-del-estilo-arquitectonico.md) · [Siguiente ➡️](modelo-de-robustez.md)
 
 # Modelo de objetos
 
@@ -52,4 +52,4 @@ Representa el módulo encargado de comunicarse con Spotify Web API, Last.fm u ot
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](definicion-del-estilo-arquitectonico.md) · [Siguiente ➡️](modelo-de-robustez.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](definicion-del-estilo-arquitectonico.md) · [Siguiente ➡️](modelo-de-robustez.md)

@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](reglas-del-negocio.md) · [Siguiente ➡️](../../ModAnalisis/secciones/modelo-de-ambiente.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](reglas-del-negocio.md) · [Siguiente ➡️](../../ModAnalisis/secciones/modelo-de-ambiente.md)
 
 # Gestión del proyecto:
 
@@ -86,4 +86,4 @@ El Tablero de Requerimientos organiza el trabajo en tres Sprints de una semana c
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](reglas-del-negocio.md) · [Siguiente ➡️](../../ModAnalisis/secciones/modelo-de-ambiente.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](reglas-del-negocio.md) · [Siguiente ➡️](../../ModAnalisis/secciones/modelo-de-ambiente.md)

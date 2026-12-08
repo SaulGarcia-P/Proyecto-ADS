@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](modelo-crc.md) · [Siguiente ➡️](diccionario-de-datos.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-crc.md) · [Siguiente ➡️](diccionario-de-datos.md)
 
 # Modelo de Dominio
 
@@ -55,4 +55,4 @@ El modelo considera las siguientes restricciones que determinan la relación ent
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](modelo-crc.md) · [Siguiente ➡️](diccionario-de-datos.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-crc.md) · [Siguiente ➡️](diccionario-de-datos.md)

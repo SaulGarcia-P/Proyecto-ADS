@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](modelo-de-ambiente.md) · [Siguiente ➡️](caracteristicas-de-alto-nivel-del-sistema.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-de-ambiente.md) · [Siguiente ➡️](caracteristicas-de-alto-nivel-del-sistema.md)
 
 # Modelo de contexto
 
@@ -30,4 +30,4 @@ Se describen a continuación los tres flujos de interacción más importantes de
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](modelo-de-ambiente.md) · [Siguiente ➡️](caracteristicas-de-alto-nivel-del-sistema.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-de-ambiente.md) · [Siguiente ➡️](caracteristicas-de-alto-nivel-del-sistema.md)

@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](../../docs/secciones/01-planeacion/cronograma.md) · [Siguiente ➡️](vision-del-producto.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [Siguiente ➡️](vision-del-producto.md)
 
 # Historial de revisiones:
 
@@ -11,4 +11,4 @@
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](../../docs/secciones/01-planeacion/cronograma.md) · [Siguiente ➡️](vision-del-producto.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [Siguiente ➡️](vision-del-producto.md)

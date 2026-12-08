@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](modelo-de-comportamiento.md) · [Siguiente ➡️](flujo-de-navegacion-usando-iu.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-de-comportamiento.md) · [Siguiente ➡️](flujo-de-navegacion-usando-iu.md)
 
 # Algoritmos
 
@@ -103,4 +103,4 @@ Este diagrama muestra el reparto de responsabilidades entre el actor Usuario, la
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](modelo-de-comportamiento.md) · [Siguiente ➡️](flujo-de-navegacion-usando-iu.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-de-comportamiento.md) · [Siguiente ➡️](flujo-de-navegacion-usando-iu.md)

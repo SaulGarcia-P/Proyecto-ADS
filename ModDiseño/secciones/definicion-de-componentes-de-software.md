@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](clases-de-software.md) · [Siguiente ➡️](modelo-de-despliegue.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](clases-de-software.md) · [Siguiente ➡️](modelo-de-despliegue.md)
 
 # Definición de componentes de software
 
@@ -51,4 +51,4 @@ El reinicio del quiz (RF-04) se resuelve en el cliente, sin llamada a la API, ya
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](clases-de-software.md) · [Siguiente ➡️](modelo-de-despliegue.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](clases-de-software.md) · [Siguiente ➡️](modelo-de-despliegue.md)

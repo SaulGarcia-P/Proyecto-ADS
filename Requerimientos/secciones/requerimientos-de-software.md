@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](vision-del-producto.md) · [Siguiente ➡️](definicion-de-stakeholders.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](vision-del-producto.md) · [Siguiente ➡️](definicion-de-stakeholders.md)
 
 # Requerimientos de software:
 
@@ -76,4 +76,4 @@ Asimismo, la aplicación deberá identificar y atribuir correctamente a los arti
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](vision-del-producto.md) · [Siguiente ➡️](definicion-de-stakeholders.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](vision-del-producto.md) · [Siguiente ➡️](definicion-de-stakeholders.md)

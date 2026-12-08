@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../README.md) · [📖 Documentación completa](../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ 1. Planeación](../docs/01-planeacion.md) · [3. Modelo de Análisis ➡️](../ModAnalisis/README.md)
+> [🏠 Inicio (README)](../README.md) · [📝 Narrativa completa (.docx)](../narrativaEq4_Los_ADS.docx) · [3. Modelo de Análisis ➡️](../ModAnalisis/README.md)
 
 # 2. Requerimientos
 
@@ -316,4 +316,4 @@ El Tablero de Requerimientos organiza el trabajo en tres Sprints de una semana c
 
 ---
 
-> [🏠 Inicio (README)](../README.md) · [📖 Documentación completa](../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ 1. Planeación](../docs/01-planeacion.md) · [3. Modelo de Análisis ➡️](../ModAnalisis/README.md)
+> [🏠 Inicio (README)](../README.md) · [📝 Narrativa completa (.docx)](../narrativaEq4_Los_ADS.docx) · [3. Modelo de Análisis ➡️](../ModAnalisis/README.md)

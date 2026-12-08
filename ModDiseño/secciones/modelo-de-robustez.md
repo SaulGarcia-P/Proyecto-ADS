@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](modelo-de-objetos.md) · [Siguiente ➡️](modelo-de-interaccion-dinamico.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-de-objetos.md) · [Siguiente ➡️](modelo-de-interaccion-dinamico.md)
 
 # Modelo de Robustez
 
@@ -14,4 +14,4 @@ Este modelo establece una conexión entre los casos de uso y el diseño detallad
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](modelo-de-objetos.md) · [Siguiente ➡️](modelo-de-interaccion-dinamico.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-de-objetos.md) · [Siguiente ➡️](modelo-de-interaccion-dinamico.md)

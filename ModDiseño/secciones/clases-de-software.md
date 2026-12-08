@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](modelo-de-interaccion-dinamico.md) · [Siguiente ➡️](definicion-de-componentes-de-software.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-de-interaccion-dinamico.md) · [Siguiente ➡️](definicion-de-componentes-de-software.md)
 
 # Clases de software
 
@@ -83,4 +83,4 @@ La interfaz web se organiza en componentes de React. App enruta entre vistas; Qu
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](modelo-de-interaccion-dinamico.md) · [Siguiente ➡️](definicion-de-componentes-de-software.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-de-interaccion-dinamico.md) · [Siguiente ➡️](definicion-de-componentes-de-software.md)

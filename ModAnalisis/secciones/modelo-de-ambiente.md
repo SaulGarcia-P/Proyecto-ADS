@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](../../Requerimientos/secciones/gestion-del-proyecto.md) · [Siguiente ➡️](modelo-de-contexto.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](../../Requerimientos/secciones/gestion-del-proyecto.md) · [Siguiente ➡️](modelo-de-contexto.md)
 
 # Modelo de ambiente
 
@@ -67,4 +67,4 @@ Finalmente, para garantizar que el modelo de ambiente no sea un artefacto aislad
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](../../Requerimientos/secciones/gestion-del-proyecto.md) · [Siguiente ➡️](modelo-de-contexto.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](../../Requerimientos/secciones/gestion-del-proyecto.md) · [Siguiente ➡️](modelo-de-contexto.md)

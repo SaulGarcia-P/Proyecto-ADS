@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](../../ModAnalisis/secciones/flujo-de-navegacion-usando-iu.md) · [Siguiente ➡️](modelo-de-objetos.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](../../ModAnalisis/secciones/flujo-de-navegacion-usando-iu.md) · [Siguiente ➡️](modelo-de-objetos.md)
 
 # Definición del estilo arquitectónico
 
@@ -72,4 +72,4 @@ La separación de responsabilidades ofrece las siguientes ventajas:
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](../../ModAnalisis/secciones/flujo-de-navegacion-usando-iu.md) · [Siguiente ➡️](modelo-de-objetos.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 4. Modelo de Diseño](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](../../ModAnalisis/secciones/flujo-de-navegacion-usando-iu.md) · [Siguiente ➡️](modelo-de-objetos.md)

@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](modelo-de-dominio.md) · [Siguiente ➡️](especificacion-de-requerimientos.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-de-dominio.md) · [Siguiente ➡️](especificacion-de-requerimientos.md)
 
 # Diccionario de datos
 
@@ -60,4 +60,4 @@ Representa la colección de canciones afines generada al expandir una recomendac
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](modelo-de-dominio.md) · [Siguiente ➡️](especificacion-de-requerimientos.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](modelo-de-dominio.md) · [Siguiente ➡️](especificacion-de-requerimientos.md)

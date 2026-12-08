@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../README.md) · [📖 Documentación completa](../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ 2. Requerimientos](../Requerimientos/README.md) · [4. Modelo de Diseño ➡️](../ModDiseño/README.md)
+> [🏠 Inicio (README)](../README.md) · [📝 Narrativa completa (.docx)](../narrativaEq4_Los_ADS.docx) · [⬅️ 2. Requerimientos](../Requerimientos/README.md) · [4. Modelo de Diseño ➡️](../ModDiseño/README.md)
 
 # 3. Modelo de Análisis
 
@@ -749,4 +749,4 @@ Metodológicamente, esta navegación se aborda aplicando el concepto de Máquina
 
 ---
 
-> [🏠 Inicio (README)](../README.md) · [📖 Documentación completa](../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ 2. Requerimientos](../Requerimientos/README.md) · [4. Modelo de Diseño ➡️](../ModDiseño/README.md)
+> [🏠 Inicio (README)](../README.md) · [📝 Narrativa completa (.docx)](../narrativaEq4_Los_ADS.docx) · [⬅️ 2. Requerimientos](../Requerimientos/README.md) · [4. Modelo de Diseño ➡️](../ModDiseño/README.md)

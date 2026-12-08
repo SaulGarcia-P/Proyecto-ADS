@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](definicion-de-actores.md) · [Siguiente ➡️](gestion-del-proyecto.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](definicion-de-actores.md) · [Siguiente ➡️](gestion-del-proyecto.md)
 
 # Reglas del negocio:
 
@@ -112,4 +112,4 @@ Siguiendo el enfoque ágil propuesto por Ambler, las reglas se presentan en dos 
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](definicion-de-actores.md) · [Siguiente ➡️](gestion-del-proyecto.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](definicion-de-actores.md) · [Siguiente ➡️](gestion-del-proyecto.md)

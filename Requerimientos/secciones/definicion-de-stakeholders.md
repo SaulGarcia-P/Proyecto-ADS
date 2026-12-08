@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](requerimientos-de-software.md) · [Siguiente ➡️](definicion-de-actores.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](requerimientos-de-software.md) · [Siguiente ➡️](definicion-de-actores.md)
 
 # Definición de Stakeholders:
 
@@ -8,4 +8,4 @@
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](requerimientos-de-software.md) · [Siguiente ➡️](definicion-de-actores.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 2. Requerimientos](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](requerimientos-de-software.md) · [Siguiente ➡️](definicion-de-actores.md)

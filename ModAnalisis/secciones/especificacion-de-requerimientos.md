@@ -1,4 +1,4 @@
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](diccionario-de-datos.md) · [Siguiente ➡️](modelo-de-comportamiento.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](diccionario-de-datos.md) · [Siguiente ➡️](modelo-de-comportamiento.md)
 
 # Especificación de requerimientos
 
@@ -67,4 +67,4 @@ La presente sección detalla de manera formal e inequívoca los requerimientos f
 
 ---
 
-> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📖 Documentación completa](../../docs/DOCUMENTACION_COMPLETA.md) · [⬅️ Anterior](diccionario-de-datos.md) · [Siguiente ➡️](modelo-de-comportamiento.md)
+> [🏠 Inicio (README)](../../README.md) · [📂 3. Modelo de Análisis](../README.md) · [📝 Narrativa completa (.docx)](../../narrativaEq4_Los_ADS.docx) · [⬅️ Anterior](diccionario-de-datos.md) · [Siguiente ➡️](modelo-de-comportamiento.md)
